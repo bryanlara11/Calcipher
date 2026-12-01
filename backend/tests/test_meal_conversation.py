@@ -57,7 +57,7 @@ async def test_fact_questions_use_catalog_without_inventing_a_nearby_branch_or_m
     protein = await service.chat(db_session,message="How much protein does Jollibee Buchi contain?",lat=UPM_LAT,lng=UPM_LNG)
     assert "Protein is not listed" in protein.answer
     price = await service.chat(db_session,message="How much is Jollibee Buchi?",lat=UPM_LAT,lng=UPM_LNG)
-    assert "No checked price" in price.answer and "PHP 0" not in price.answer
+    assert price.answer.startswith("Prices are coming soon.") and "PHP 0" not in price.answer
     await db_session.execute(update(NutritionCatalog).values(is_active=False))
     archived = await service.chat(db_session,message="How many calories are in Buchi?",lat=UPM_LAT,lng=UPM_LNG)
     assert not archived.catalog_answers and "don’t have a matching item" in archived.answer
@@ -91,3 +91,15 @@ async def test_followups_keep_the_food_and_limits_but_a_new_food_starts_fresh(db
     banana = await service.chat(db_session,message="banana",previous_message=previous,lat=UPM_LAT,lng=UPM_LNG)
     assert not banana.results and not banana.catalog_matches and not banana.catalog_answers
     assert banana.inspector.constraints.max_calories is None
+
+
+@pytest.mark.parametrize("query,order", [
+    ("how many calories are in a big mac", "semantic"),
+    ("Big Bite Junior Hotdog", "semantic"),
+    ("large fries under 400", "semantic"),
+    ("big meal", "calories_desc"),
+    ("something big", "calories_desc"),
+    ("something small", "calories_asc"),
+])
+def test_size_words_in_menu_names_are_not_portion_requests(query, order):
+    assert search_order(query) == order

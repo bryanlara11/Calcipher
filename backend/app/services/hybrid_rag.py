@@ -411,14 +411,11 @@ async def rank_catalog(
     """Search every restaurant's menu: keywords, brand, nutrient limits and ranking.
 
     With a ranking, items missing that nutrient are excluded rather than treated as zero.
+    Every word of the request is kept: "breakfast" or "grilled" must match (directly or through
+    the dish names in food_matching.ALIASES), and when nothing does, the answer says so instead
+    of quietly searching without that word.
     """
-    page = await _catalog_page(session, constraints, limit, by_brand, descriptors=True)
-    dropped = descriptor_terms(constraints.semantic_query, constraints.target_brand)
-    if page.total == 0 and dropped:
-        # "grilled chicken": names rarely say "grilled", so fall back to the other words.
-        page = await _catalog_page(session, constraints, limit, by_brand, descriptors=False)
-        page.dropped = dropped if page.total else []
-    return page
+    return await _catalog_page(session, constraints, limit, by_brand, descriptors=True)
 
 
 async def _catalog_page(session, constraints, limit, by_brand, *, descriptors: bool) -> CatalogPage:
@@ -475,7 +472,7 @@ def _catalog_summary(page: CatalogPage, constraints: SearchConstraints, ranking:
         parts.append(f"Only the first {shown} are given below; the app shows the rest as cards.")
     if page.dropped:
         parts.append("No menu names mention " + " or ".join(page.dropped) + ", so that word was ignored.")
-    parts.append("No record has a checked price unless price_php is present.")
+    parts.append("Prices are not in the catalog yet: if the user asks about price or a budget, say that prices are coming soon.")
     return " ".join(parts)
 
 
@@ -567,7 +564,7 @@ class HybridRagService:
         validate_macro_physics(constraints)
         t = lap("parse", t0)
 
-        def direct_reply(answer, items=None, generator_used="template"):
+        def direct_reply(answer, items=None, generator_used="template", writer_ids=()):
             timings["total"] = round((time.perf_counter() - t0) * 1000, 2)
             return ChatResponse(answer=answer, results=[], catalog_answers=items or [],
                 relaxation=RelaxationInfo(final_constraints=constraints),
@@ -575,7 +572,7 @@ class HybridRagService:
                     injection_flags=sanitized.flags, parser_used=parsed.parser_used, parser_warnings=parsed.warnings,
                     constraints=constraints, discovery=[], embedder=self.embedder.name, candidate_count=0,
                     catalog_candidate_count=len(items or []), retrieval_attempts=0,
-                    generator_used=generator_used, timings_ms=timings))
+                    generator_used=generator_used, timings_ms=timings, writer_item_ids=list(writer_ids)))
 
         greeting = help_answer(message)
         if greeting:
@@ -595,17 +592,18 @@ class HybridRagService:
                 return direct_reply("Which dish or restaurant do you mean? For example: ‘How many calories are in Conti’s Lemon Squares?’")
             items = (await rank_catalog(session, constraints, limit=5)).items
             label = {"protein_g": "protein", "carbs_g": "carbohydrates", "fat_g": "fat"}.get(fact, fact)
-            written = await self.generator.write(
+            # Price questions always get the fixed "prices are coming soon" reply.
+            written = None if fact == "price" else await self.generator.write(
                 sanitized.text, items, constraints,
                 f"The user asked about the {label} of a specific dish. These {len(items)} catalog entries are the "
                 "closest matches by name; answer from the entry that fits the question and mention others only if "
-                "it is unclear which one the user means. A null value means the source does not list it. "
-                "Prices are only known when price_php is present.",
+                "it is unclear which one the user means. A value marked not available is not listed in the source.",
                 counts=[len(items)])
             if written is not None:
                 pending = " Source values are pending review." if any(not i.is_verified for i in items) else ""
-                return direct_reply(written + pending, items, "llm")
-            return direct_reply(direct_answer(items, fact), items)
+                return direct_reply(written + pending, items, "llm", [i.item_id for i in items])
+            return direct_reply(direct_answer(items, fact), items,
+                                writer_ids=[i.item_id for i in items] if self.generator.llm is not None else [])
 
         # Chat searches every restaurant's menu, like Search. The pin is used only when asked
         # ("near me", "nearby", "within 2 km"), and even then only if some menu item matches.
@@ -671,7 +669,7 @@ class HybridRagService:
         if not result.items and not catalog.items and catalog_patterns(constraints.semantic_query, constraints.target_brand)[0]:
             answer = f"No menu items matching “{constraints.semantic_query}” meet your filters in this area. Try another food or browse all brands."
             if constraints.max_price_php is not None:
-                answer += " Items without a checked price are excluded from budget searches."
+                answer += " Prices are coming soon, so items without a price can't appear in budget searches yet."
         if catalog.items:
             answer = (
                 f"{len(catalog.items)} menu {'item matches' if len(catalog.items) == 1 else 'items match'} your search (pending review). Expand a restaurant to view meals."
@@ -733,8 +731,8 @@ class HybridRagService:
             words = " or ".join(f"“{word}”" for word in page.dropped)
             answer = f"No menu names mention {words}, so these results match your other words.\n{answer}"
         generator_used = "template"
+        shown = page.items[:WRITER_CONTEXT]  # SQL order: ranked, or alphabetical by restaurant
         if page.items:
-            shown = page.items[:WRITER_CONTEXT]
             written = await self.generator.write(
                 sanitized.text, shown, constraints,
                 _catalog_summary(page, constraints, ranking, missing, brand_name, terms, len(shown)),
@@ -770,6 +768,7 @@ class HybridRagService:
                 constraints=constraints, discovery=[], embedder=self.embedder.name, candidate_count=0,
                 catalog_candidate_count=page.total, retrieval_attempts=1, generator_used=generator_used,
                 timings_ms=timings,
+                writer_item_ids=[item.item_id for item in shown] if self.generator.llm is not None else [],
             ),
         )
 

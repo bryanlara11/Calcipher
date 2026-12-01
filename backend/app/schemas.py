@@ -160,6 +160,8 @@ class InspectorTrace(BaseModel):
     retrieval_attempts: int
     generator_used: Literal["llm", "template"]
     timings_ms: dict[str, float]
+    # Item IDs given to the LLM answer writer, in prompt order (empty when it was not called).
+    writer_item_ids: list[str] = Field(default_factory=list)
 
 
 # ---------- responses ----------

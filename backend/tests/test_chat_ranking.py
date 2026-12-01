@@ -129,8 +129,8 @@ async def test_ties_and_descriptor_fallback_are_explained(db_session):
                    calories=410, protein_g=45, carbs_g=30, fat_g=20, verified=False)
     tie = await ask(service, db_session, "most protein")
     assert "2 items tie at 45 g." in tie.answer
-    grilled = await ask(service, db_session, "grilled chicken")
-    assert grilled.menu_matches and grilled.answer.startswith("No menu names mention “grilled”")
+    grilled = await ask(service, db_session, "grilled chicken")  # "inasal" is grilled, so the word is kept
+    assert [i.food_item for i in grilled.menu_matches] == ["Chicken Inasal Pecho"]
 
 
 @pytest.mark.db
@@ -253,6 +253,61 @@ async def test_llm_answers_a_fact_question_from_the_matching_record(db_session):
     service.generator = GroundedGenerator(_WritingLLM("Jolly Spaghetti has 520 kcal."))
     fallback = await ask(service, db_session, "how many calories are in jolly spaghetti")
     assert "Jolly Spaghetti: 480 kcal." in fallback.answer and "520" not in fallback.answer
+
+
+@pytest.mark.db
+async def test_big_mac_is_a_dish_not_a_request_for_the_biggest_meal(db_session):
+    service = await _menu(db_session)
+    reply = await ask(service, db_session, "how many calories are in a big mac")
+    assert reply.ranking is None and reply.catalog_answers[0].food_item == "Big Mac"
+    assert "Big Mac: 550 kcal." in reply.answer
+
+
+@pytest.mark.db
+async def test_request_words_like_breakfast_are_never_dropped(db_session):
+    service = await _menu(db_session)
+    await add_item(db_session, brand_name="Jollibee", brand_slug="jollibee", food_item="Longganisa Breakfast Meal",
+                   calories=640, verified=False)
+    await add_item(db_session, brand_name="KFC", brand_slug="kfc", food_item="a.m. Egg Pandesal", calories=310,
+                   verified=False)
+    mcdo = await ask(service, db_session, "lowest calorie breakfast at McDonald's")
+    assert mcdo.menu_matches == [] and "“breakfast”" in mcdo.answer and "McDonald's" in mcdo.answer
+    everywhere = await ask(service, db_session, "lowest calorie breakfast")
+    assert [i.food_item for i in everywhere.menu_matches] == ["a.m. Egg Pandesal", "Longganisa Breakfast Meal"]
+    lunch = await ask(service, db_session, "chicken for lunch")  # meal times do not narrow the search
+    assert reply_names(lunch) == {"Zinger Chicken Sandwich", "Chicken Hot Shots", "2-pc Chickenjoy", "McChicken",
+                                  "Chicken Inasal Pecho"}
+
+
+def reply_names(reply):
+    return {item.food_item for item in reply.menu_matches}
+
+
+@pytest.mark.db
+async def test_price_and_budget_requests_say_prices_are_coming_soon(db_session):
+    service = await _menu(db_session)
+    llm = _WritingLLM("A Big Mac costs 150 pesos.")
+    service.generator = GroundedGenerator(llm)
+    price = await ask(service, db_session, "How much is a Big Mac?")
+    assert price.answer.startswith("Prices are coming soon.") and "Big Mac" in price.answer
+    assert llm.prompts == []  # price questions never go to the model
+    budget = await ask(service, db_session, "chicken under 250 pesos")
+    assert budget.menu_matches == [] and "Prices are coming soon" in budget.answer
+
+
+@pytest.mark.db
+async def test_llm_gets_plain_labels_and_field_names_are_rejected(db_session):
+    service = await _menu(db_session)
+    llm = _WritingLLM("Chicken Inasal Pecho has 45 g of protein; its carbs are not available.")
+    service.generator = GroundedGenerator(llm)
+    reply = await ask(service, db_session, "chicken under 500 kcal")
+    assert reply.inspector.generator_used == "llm"
+    prompt = llm.prompts[0]
+    assert '"protein (g)": 45' in prompt and '"carbs (g)": "not available"' in prompt and '"price": "coming soon"' in prompt
+    assert "protein_g" not in prompt and "food_item" not in prompt
+    service.generator = GroundedGenerator(_WritingLLM("Chicken Inasal Pecho has protein_g 45."))
+    leaked = await ask(service, db_session, "chicken under 500 kcal")
+    assert leaked.inspector.generator_used == "template" and "protein_g" not in leaked.answer
 
 
 def test_grounding_allows_only_record_limit_count_and_user_numbers():

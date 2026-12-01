@@ -12,6 +12,12 @@ for word, values in {
     "coffee": {"coffee","latte","mocha","americano","cappuccino","cold brew"},
     "bread": {"bread","breads","bun","buns","roll","rolls"},
 }.items(): ALIASES[word] = values
+# Request words that describe a kind of dish rather than a word in its name.
+ALIASES["breakfast"] = {"breakfast", "silog", "pancake", "pancakes", "pandesal", "tapa", "tocino",
+                        "longganisa", "langgonisa", "a.m."}
+ALIASES["grilled"] = {"grilled", "inasal", "barbecue", "bbq", "inihaw", "ihaw"}
+ALIASES["fried"] = {"fried", "crispy"}
+ALIASES["vegetarian"] = ALIASES["vegan"] = {"vegetarian", "vegan", "veggie", "plant based", "plant-based"}
 ALIASES["noodles"] = ALIASES["noodle"]
 ALIASES["isda"] = ALIASES["fish"]
 GENERIC = set("find show give get recommend suggest search looking look want craving please me some something anything options option food meal meals restaurant restaurants dish dishes nearby near filling light healthy tasty delicious cheap affordable high protein grilled fried steamed spicy sweet savory savoury vegetarian vegan lunch dinner breakfast snack snacks style under below above least at most calories calorie kcal grams gram g php pesos peso km within distance more less than and with for from in a an the is are of to i can you like eat have eating or without no".split())
@@ -25,8 +31,15 @@ SNACK_WORDS = {"sandwich", "sandwiches", "burger", "burgers", "yumburger", "hotd
 SNACK_WORDS.update({"cheeseburger", "whopper", "tacos", "taco", "wrap", "wraps", "pizzawrap", "ensaymada", "bread", "nuggets", "wings", "chicken fingers", "slice"})
 
 
+# Size words that also start menu names ("Big Mac", "Big Bite", "Large Fries", "Small Coke").
+NAME_SIZE_WORDS = {"big", "large", "larger", "small", "smaller"}
+
+
 def search_order(query: str) -> str:
-    words = set(normalize_brand(query).split())
+    tokens = normalize_brand(query).split()
+    # "big mac" names a dish; "big meal" or "something big" asks for a large portion.
+    words = {t for i, t in enumerate(tokens)
+             if not (t in NAME_SIZE_WORDS and i + 1 < len(tokens) and tokens[i + 1] not in GENERIC)}
     if words & {"heavy", "heavier", "hearty", "filling", "substantial", "big", "larger"}:
         return "calories_desc"
     if words & {"light", "lighter", "small", "smaller", "lowest", "lowestcalorie"}:
@@ -75,9 +88,11 @@ def _without_brand(query: str, brand: str | None) -> str:
 
 
 # Cooking styles, meal times and sizes. Names often leave them out ("Chicken Inasal" is grilled),
-# so a search first requires them and, if nothing matches, drops them (see descriptor_terms).
+# so they also match the dish names in ALIASES. A search always requires them; when nothing
+# matches, the answer says so rather than dropping the word.
 DESCRIPTORS = {"fried", "grilled", "steamed", "spicy", "sweet", "savory", "vegetarian",
-               "vegan", "large", "small", "breakfast", "lunch", "dinner"}
+               "vegan", "large", "small", "breakfast"}
+# "lunch" and "dinner" fit almost any dish, so they do not narrow a search.
 
 
 def _tokens(query: str, brand: str | None) -> list[str]:
@@ -101,7 +116,7 @@ def catalog_patterns(query: str, brand: str | None, *, descriptors: bool = True)
             patterns.append(_alternatives(SNACK_WORDS))
         elif token in DESCRIPTORS and token in GENERIC:
             if descriptors:
-                patterns.append(_alternatives({token}))
+                patterns.append(_alternatives(ALIASES.get(token, {token})))
         elif token not in GENERIC:
             patterns.append(_alternatives(ALIASES.get(token, {token})))
     return patterns, "or" in tokens

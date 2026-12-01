@@ -98,7 +98,10 @@ async def ask_all(url: str) -> list[dict]:
             except MacroPhysicsError as exc:
                 rows.append({**q, "answer": str(exc), "contexts": [], "generator_used": "rejected"})
                 continue
-            items = (reply.menu_matches or reply.catalog_answers or reply.catalog_matches or reply.results)[:WRITER_CONTEXT]
+            pool = reply.menu_matches or reply.catalog_answers or reply.catalog_matches or reply.results
+            by_id = {i.item_id: i for i in pool}
+            ids = reply.inspector.writer_item_ids  # exactly the records given to Gemini
+            items = [by_id[i] for i in ids if i in by_id] if ids else pool[:WRITER_CONTEXT]
             rows.append({
                 **q, "answer": reply.answer, "contexts": [context_text(i) for i in items],
                 "match_count": reply.menu_match_count or len(items),

@@ -359,7 +359,7 @@ async def test_llm_selects_existing_record_but_facts_come_from_storage():
     answer, used = await GroundedGenerator(ChoiceLLM({"recommended_item_id": "1"})).generate(
         "burger", [item], SearchConstraints())
     assert used == "llm" and "Suggested match: Yumburger" in answer and "protein 12 g" in answer
-    assert "price unavailable" in answer
+    assert "price coming soon" in answer
 
 
 @pytest.mark.skipif(find_tesseract() is None, reason="Tesseract binary not installed")
@@ -499,4 +499,4 @@ async def test_real_local_carousel_through_ocr_review_database_places_and_api(
             "message": "under PHP50", "lat": UPM_LAT, "lng": UPM_LNG,
         })
         assert response.json()["results"] == []
-        assert "without a verified price" in response.json()["answer"]
+        assert "Prices are coming soon" in response.json()["answer"]
