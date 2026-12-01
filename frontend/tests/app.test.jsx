@@ -74,6 +74,28 @@ it("sends the last successful meal context with a chat follow-up", async () => {
   expect(requests[1].previous_message).toContain("under 500 kcal");
 });
 
+it("sends the previous answer's own context, not rebuilt text, when the server gives one", async () => {
+  window.history.replaceState(null,"","/#/chat");
+  const requests=[];
+  const context={constraints:{semantic_query:"lowest calorie food",target_brand:"7 eleven",sort_by:"calories",sort_direction:"asc",max_distance_km:3},near:false};
+  fetch.mockImplementation(async (url,options) => {
+    if (url.includes("map-config")) return response({provider:"osm"});
+    requests.push(JSON.parse(options.body));
+    return response({answer:`Synthetic reply ${requests.length}`,results:[],catalog_matches:[],relaxation:{applied:false},
+      inspector:{constraints:context.constraints},context});
+  });
+  render(<App />);
+  const box=await screen.findByRole("textbox",{name:"Describe what you want to eat"});
+  await userEvent.type(box,"lowest calorie food in 711");
+  await userEvent.click(screen.getByRole("button",{name:"Send",exact:true}));
+  await screen.findByText("Synthetic reply 1");
+  await userEvent.type(box,"how about in bonchon?");
+  await userEvent.click(screen.getByRole("button",{name:"Send",exact:true}));
+  await screen.findByText("Synthetic reply 2");
+  expect(requests[1].previous_context).toEqual(context);
+  expect(requests[1]).not.toHaveProperty("previous_message");
+});
+
 it("shows menu facts without requiring or inventing branch location fields", async () => {
   const { poi_name, distance_km, latitude, longitude, ...catalogItem } = sample;
   void poi_name; void distance_km; void latitude; void longitude;

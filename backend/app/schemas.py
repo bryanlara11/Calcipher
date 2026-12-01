@@ -51,6 +51,14 @@ class NutrientRanking(BaseModel):
     direction: SortDirection
 
 
+class ChatContext(BaseModel):
+    """What a chat answer searched for, sent back with the next message so a follow-up
+    ("how about at BonChon?") reuses the request itself instead of re-reading its text."""
+    model_config = ConfigDict(extra="forbid")
+    constraints: SearchConstraints
+    near: bool = False  # the search used places around the pin ("near me")
+
+
 # ---------- requests ----------
 
 
@@ -69,6 +77,8 @@ class ChatRequest(BaseModel):
     lng: Longitude
     filters: MealFilters | None = None
     previous_message: str | None = Field(None, min_length=1, max_length=MAX_QUERY_LENGTH)
+    # Preferred over previous_message: the previous answer's own `context`.
+    previous_context: ChatContext | None = None
     radius_km: float | None = Field(
         None, gt=0, le=MAX_DISTANCE_KM, description="Default search radius if the message names none"
     )
@@ -178,6 +188,7 @@ class ChatResponse(BaseModel):
     ranking: NutrientRanking | None = None
     relaxation: RelaxationInfo
     inspector: InspectorTrace
+    context: ChatContext | None = None
 
 
 class BranchPin(BaseModel):

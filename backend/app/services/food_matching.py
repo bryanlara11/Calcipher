@@ -87,6 +87,11 @@ def _without_brand(query: str, brand: str | None) -> str:
     return normalized
 
 
+def strip_brand(query: str, brand: str | None) -> str:
+    """The request without the restaurant's names, so a follow-up can move it to another one."""
+    return _without_brand(query, brand)
+
+
 # Cooking styles, meal times and sizes. Names often leave them out ("Chicken Inasal" is grilled),
 # so they also match the dish names in ALIASES. A search always requires them; when nothing
 # matches, the answer says so rather than dropping the word.

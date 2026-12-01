@@ -325,8 +325,9 @@ export default function App() {
     try {
       const previous = [...messages].reverse().find(m => m.role === "assistant" && m.requestText && m.searchContext
         && ["lat", "lng", "radiusKm", "provider"].every(key => m.searchContext[key] === searchContext[key]));
+      // The previous answer's own context, so "how about at BonChon?" reuses that request.
       const response = await chat({ provider, message: text, ...location, radiusKm, signal: ctrl.signal,
-        previousMessage: previous?.requestText });
+        previousContext: previous?.response?.context, previousMessage: previous?.requestText });
       if (ctrl.signal.aborted) return;
       setLastChat(response);
       setActiveGoals(response.inspector?.constraints ?? {});

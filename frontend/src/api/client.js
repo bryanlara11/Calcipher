@@ -64,10 +64,10 @@ export function searchCatalog({ message, filters, signal }) {
   });
 }
 
-export function chat({ message, lat, lng, radiusKm, signal, provider, filters, previousMessage }) {
+export function chat({ message, lat, lng, radiusKm, signal, provider, filters, previousMessage, previousContext }) {
   return request("/api/v1/chat", {
     method: "POST",
-    body: JSON.stringify({ message, lat, lng, radius_km: radiusKm, ...(filters ? { filters } : {}), ...(previousMessage ? { previous_message: previousMessage } : {}) }),
+    body: JSON.stringify({ message, lat, lng, radius_km: radiusKm, ...(filters ? { filters } : {}), ...(previousContext ? { previous_context: previousContext } : previousMessage ? { previous_message: previousMessage } : {}) }),
     signal,
     headers: { "Content-Type": "application/json", "X-CalCipher-Map-Provider": provider ?? "osm" },
   });

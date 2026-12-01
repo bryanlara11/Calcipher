@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.schemas import (
     BranchPin,
     CatalogItem,
+    ChatContext,
     ChatResponse,
     DiscoveryTrace,
     InspectorTrace,
@@ -39,7 +40,8 @@ from app.services.discovery_fallback import OsmFirstDiscovery
 from app.services.google_places import GooglePlacesDiscovery
 from app.services.query_parser import QueryParser
 from app.services.food_matching import (
-    catalog_exclusion, catalog_patterns, descriptor_terms, food_pattern, question_field, search_order, search_terms,
+    catalog_exclusion, catalog_patterns, descriptor_terms, question_field, search_order, search_terms,
+    strip_brand,
 )
 from app.services.meal_answers import (
     NUTRIENT_LABELS, describe_limits, direct_answer, help_answer, menu_answer, snack_answer, unstored_answer,
@@ -53,6 +55,12 @@ CHAT_MATCH_LIMIT = 200     # chat cards for plain food searches ("chicken"); Sea
 SUGGESTION_CANDIDATES = 20  # rows the optional LLM may choose a suggestion from
 BRAND_NAME_SQL = text("SELECT MIN(brand_name) FROM nutrition_catalog WHERE brand_slug = :slug")
 DEFAULT_SEMANTIC_QUERY = "filling meal"
+COVERED_BRANDS_SQL = text("SELECT DISTINCT brand_name FROM nutrition_catalog WHERE is_active ORDER BY brand_name")
+# Messages that build on the previous request rather than starting a new one.
+_FOLLOW_UP = re.compile(r"^(?:and\b|what about\b|how about\b|same\b|(?:(?:something|anything)\s+)?(?:lighter|heavier)\b)"
+                        r"|\b(?:it|that)\b", re.I)
+_SIZE_WORDS = re.compile(r"\b(?:heavy|heavier|hearty|filling|light|lighter|small|smaller|big|larger)\b", re.I)
+_DISTANCE_WORDS = re.compile(r"\b(?:km|kms|kilometers?|kilometres?|meters?|metres?|walking|walkable)\b", re.I)
 
 Discovery = BranchDiscoveryService | GooglePlacesDiscovery | OsmFirstDiscovery
 
@@ -521,6 +529,7 @@ class HybridRagService:
         request_id: str | None = None,
         filters: MealFilters | None = None,
         previous_message: str | None = None,
+        previous_context: ChatContext | None = None,
     ) -> ChatResponse:
         timings: dict[str, float] = {}
         t0 = time.perf_counter()
@@ -536,28 +545,25 @@ class HybridRagService:
         parse_kwargs = {"default_distance_km": default_radius_km} if default_radius_km else {}
         parsed = await self.parser.parse(sanitized.text, self.brands.matcher, **parse_kwargs)
         constraints = parsed.constraints
-        # Only explicit follow-ups inherit context. A new dish starts a new search.
+        # Only follow-ups inherit context. A new dish on its own starts a new search.
         previous_used_pin = False
-        if previous_message:
-            plain = unescape_for_parsing(sanitized.text)
-            is_followup = bool(re.search(r"^(?:and\b|what about\b|how about\b|same\b|(?:(?:something|anything)\s+)?(?:lighter|heavier)\b)|\b(?:it|that)\b", plain.strip(), re.I))
-            if is_followup and food_pattern(constraints.semantic_query, constraints.target_brand) is None:
-                previous_plain = unescape_for_parsing(sanitize_user_text(previous_message).text)
-                previous, _, _ = self.parser.regex.parse(previous_plain, self.brands.matcher,
-                    default_radius_km or constraints.max_distance_km)
-                previous_used_pin = mentions_location(previous_plain)
-                semantic = previous.semantic_query
-                if search_order(constraints.semantic_query) != "semantic":
-                    semantic = re.sub(r"\b(?:heavy|heavier|hearty|filling|light|lighter|small|smaller|big|larger)\b", " ", semantic, flags=re.I)
-                    semantic += " " + constraints.semantic_query
-                inherited = ("target_brand", "max_calories", "min_calories", "max_price_php", "min_protein_g", "max_protein_g",
-                             "min_carbs_g", "max_carbs_g", "min_fat_g", "max_fat_g")
-                updates = {key:getattr(previous,key) for key in inherited if getattr(constraints,key) is None}
-                if constraints.sort_by is None and previous.sort_by is not None:
-                    updates.update(sort_by=previous.sort_by, sort_direction=previous.sort_direction)
-                if not re.search(r"\b(?:km|kms|kilometers?|kilometres?|meters?|metres?|walking|walkable)\b", plain, re.I):
-                    updates["max_distance_km"] = previous.max_distance_km
-                constraints = constraints.model_copy(update={**updates,"semantic_query":semantic[:500]})
+        previous: SearchConstraints | None = None
+        if previous_context is not None:
+            previous = previous_context.constraints.model_copy(update={
+                "semantic_query": unescape_for_parsing(sanitize_user_text(
+                    previous_context.constraints.semantic_query or " ").text).strip()})
+            previous_used_pin = previous_context.near
+        elif previous_message:
+            previous_plain = unescape_for_parsing(sanitize_user_text(previous_message).text)
+            previous, _, _ = self.parser.regex.parse(previous_plain, self.brands.matcher,
+                                                     default_radius_km or constraints.max_distance_km)
+            previous_used_pin = mentions_location(previous_plain)
+        if previous is not None:
+            merged = await self._follow_up(session, unescape_for_parsing(sanitized.text), constraints, previous)
+            if merged is None:
+                previous_used_pin = False
+            else:
+                constraints = merged
                 parsed.warnings.append("Follow-up uses the previous meal request")
         if filters is not None:
             constraints = constraints.model_copy(update=filters.model_dump(exclude_none=True))
@@ -568,6 +574,7 @@ class HybridRagService:
             timings["total"] = round((time.perf_counter() - t0) * 1000, 2)
             return ChatResponse(answer=answer, results=[], catalog_answers=items or [],
                 relaxation=RelaxationInfo(final_constraints=constraints),
+                context=ChatContext(constraints=constraints, near=previous_used_pin),
                 inspector=InspectorTrace(request_id=request_id or str(uuid.uuid4()), sanitized_query=sanitized.text,
                     injection_flags=sanitized.flags, parser_used=parsed.parser_used, parser_warnings=parsed.warnings,
                     constraints=constraints, discovery=[], embedder=self.embedder.name, candidate_count=0,
@@ -576,7 +583,10 @@ class HybridRagService:
 
         greeting = help_answer(message)
         if greeting:
-            return direct_reply(greeting)
+            said = await self._say(session, sanitized,
+                "The user greeted CalCipher or asked how to use it. Tell them what they can ask, for example "
+                "“heavy snack”, “chicken under 500 kcal” or “highest protein at KFC”.")
+            return direct_reply(said, generator_used="llm") if said else direct_reply(greeting)
 
         plain = unescape_for_parsing(sanitized.text)
         # Fiber, sugar, sodium... have no column: say so instead of ranking by something else.
@@ -696,7 +706,53 @@ class HybridRagService:
             timings_ms=timings,
         )
         return ChatResponse(answer=answer, results=result.items, catalog_matches=catalog.items,
-                            ranking=ranking, relaxation=relaxation, inspector=inspector)
+                            ranking=ranking, relaxation=relaxation, inspector=inspector,
+                            context=ChatContext(constraints=constraints, near=True))
+
+    async def _follow_up(self, session: AsyncSession, plain: str, constraints: SearchConstraints,
+                         previous: SearchConstraints) -> SearchConstraints | None:
+        """Merge a follow-up ("how about at BonChon?", "something lighter", "how about chicken")
+        into the previous request. Returns None when the message starts a new request."""
+        new_words = catalog_patterns(constraints.semantic_query, constraints.target_brand)[0]
+        # "BonChon?" on its own, after a question, means "the same, but at BonChon".
+        if not (_FOLLOW_UP.search(plain.strip()) or (constraints.target_brand and not new_words)):
+            return None
+        if new_words:  # a new dish, still at the previous restaurant and with its limits
+            semantic = constraints.semantic_query
+        else:
+            # The previous request without its restaurant's name, so a new restaurant replaces it.
+            semantic = strip_brand(previous.semantic_query, previous.target_brand)
+            if search_order(constraints.semantic_query) != "semantic":
+                semantic = _SIZE_WORDS.sub(" ", semantic) + " " + constraints.semantic_query
+            # Words no menu item has (last time's unknown restaurant, say) are not carried over.
+            if catalog_patterns(semantic, None)[0] and not await self._anywhere(session, semantic):
+                semantic = constraints.semantic_query
+        inherited = ("target_brand", "max_calories", "min_calories", "max_price_php", "min_protein_g", "max_protein_g",
+                     "min_carbs_g", "max_carbs_g", "min_fat_g", "max_fat_g")
+        updates = {key: getattr(previous, key) for key in inherited if getattr(constraints, key) is None}
+        if constraints.sort_by is None and previous.sort_by is not None:
+            updates.update(sort_by=previous.sort_by, sort_direction=previous.sort_direction)
+        if not _DISTANCE_WORDS.search(plain):
+            updates["max_distance_km"] = previous.max_distance_km
+        return constraints.model_copy(update={**updates, "semantic_query": " ".join(semantic.split())[:500]})
+
+    async def _anywhere(self, session: AsyncSession, semantic: str) -> int:
+        """How many menu items at any restaurant, with no limits, match these food words."""
+        return (await rank_catalog(session, SearchConstraints(semantic_query=semantic[:500]), limit=1)).total
+
+    async def _about_facts(self, session: AsyncSession) -> str:
+        names = (await session.execute(COVERED_BRANDS_SQL)).scalars().all()
+        return ("About CalCipher: Chat and Search look through every covered restaurant's menu; adding "
+                "“near me” to a request uses restaurants around the map pin. Nearby shows a map, and Meal plan "
+                "and Favorites save meals. Each menu item lists calories, protein, carbs and fat; prices are "
+                "coming soon. Chat replies are written by Google's Gemini model from the menu catalog. "
+                "Covered restaurants: " + ", ".join(names) + ".")
+
+    async def _say(self, session: AsyncSession, sanitized, facts: str) -> str | None:
+        """Gemini's conversational wording of a reply with no menu items, or None to keep the template."""
+        if self.generator.llm is None:
+            return None
+        return await self.generator.converse(sanitized.text, facts + "\n" + await self._about_facts(session))
 
     async def _catalog_reply(
         self, session: AsyncSession, sanitized, parsed, constraints: SearchConstraints,
@@ -731,6 +787,21 @@ class HybridRagService:
             words = " or ".join(f"“{word}”" for word in page.dropped)
             answer = f"No menu names mention {words}, so these results match your other words.\n{answer}"
         generator_used = "template"
+        if not page.items:
+            facts = [f"CalCipher searched its menu catalog for this message and found nothing to show. "
+                     f"Its own summary: {answer}"]
+            words = strip_brand(constraints.semantic_query, constraints.target_brand)
+            if catalog_patterns(words, None)[0]:
+                anywhere = await self._anywhere(session, words)
+                if anywhere == 0:
+                    facts.append(f"No restaurant or menu item anywhere in the catalog matches “{terms}”. If the user "
+                                 "meant a restaurant, CalCipher does not cover it yet.")
+                elif constraints.target_brand or describe_limits(constraints):
+                    facts.append(f"Without the restaurant and limits, {anywhere} menu item"
+                                 f"{'s' if anywhere != 1 else ''} at covered restaurants match “{terms}”.")
+            said = await self._say(session, sanitized, "\n".join(facts))
+            if said:
+                answer, generator_used = said, "llm"
         shown = page.items[:WRITER_CONTEXT]  # SQL order: ranked, or alphabetical by restaurant
         if page.items:
             written = await self.generator.write(
@@ -762,6 +833,7 @@ class HybridRagService:
         return ChatResponse(
             answer=answer, results=[], menu_matches=page.items, menu_match_count=page.total, ranking=ranking,
             relaxation=RelaxationInfo(final_constraints=constraints),
+            context=ChatContext(constraints=constraints),
             inspector=InspectorTrace(
                 request_id=request_id or str(uuid.uuid4()), sanitized_query=sanitized.text,
                 injection_flags=sanitized.flags, parser_used=parsed.parser_used, parser_warnings=parsed.warnings,
