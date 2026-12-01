@@ -312,6 +312,26 @@ class RegexConstraintParser:
         return constraints, warnings, heuristic
 
 
+def _user_words(semantic: str, message: str) -> str:
+    """The words of the model's food query that the user actually wrote (plurals and
+    other endings allowed: "burger" for "burgers")."""
+    said = re.findall(r"[a-z0-9]+", message.lower())
+    kept = [word for word in re.findall(r"[a-z0-9]+", semantic.lower())
+            if any(word == s or (len(word) >= 4 and len(s) >= 4 and (s.startswith(word) or word.startswith(s)))
+                   for s in said)]
+    return " ".join(kept)
+
+
+_PLACE_QUESTION = re.compile(
+    r"\b(?:is|are)\s+(?:there\s+)?(?:an?\s+|any\s+)?.+?\s+(?:near|nearby|close|around)\b"
+    r"|\b(?:where(?:'s|\s+is)?|nearest|closest|how\s+far)\b", re.I)
+
+
+def place_question(text: str) -> bool:
+    """"Is KFC near me?", "where is the nearest Jollibee", "how far is Mang Inasal"."""
+    return bool(_PLACE_QUESTION.search(text))
+
+
 class QueryParser:
     def __init__(self, llm: LLMClient | None = None) -> None:
         self.llm = llm
@@ -338,7 +358,7 @@ class QueryParser:
             logger.info("LLM constraint extraction failed, using regex: %s", exc)
             return ParsedQuery(regex_constraints, "regex", [*warnings, "llm_unavailable"])
 
-        merged = self._merge(regex_constraints, llm, matcher, warnings, heuristic, default_distance_km)
+        merged = self._merge(regex_constraints, llm, matcher, warnings, heuristic, default_distance_km, plain)
         if merged is None:
             return ParsedQuery(regex_constraints, "regex", [*warnings, "llm_output_invalid"])
         return ParsedQuery(merged, "llm+regex", warnings)
@@ -351,6 +371,7 @@ class QueryParser:
         warnings: list[str],
         heuristic: set[str],
         default_distance_km: float,
+        plain: str = "",
     ) -> SearchConstraints | None:
         brand = rx.target_brand
         if brand is None and llm.target_brand:
@@ -360,7 +381,9 @@ class QueryParser:
         distance = rx.max_distance_km
         if rx.max_distance_km == default_distance_km and llm.max_distance_km:
             distance = min(max(llm.max_distance_km, MIN_DISTANCE_KM), MAX_DISTANCE_KM)
-        semantic = (llm.semantic_query or "").strip() or rx.semantic_query
+        # The model sometimes adds food words the user never wrote ("is KFC near me" -> "fried
+        # chicken"), so only words from the message itself are kept.
+        semantic = _user_words(llm.semantic_query or "", plain) or rx.semantic_query
         protein = rx.min_protein_g
         if protein is None or ("min_protein_g" in heuristic and llm.min_protein_g is not None):
             protein = llm.min_protein_g if llm.min_protein_g is not None else protein

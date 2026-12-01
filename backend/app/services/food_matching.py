@@ -23,6 +23,9 @@ ALIASES["isda"] = ALIASES["fish"]
 GENERIC = set("find show give get recommend suggest search looking look want craving please me some something anything options option food meal meals restaurant restaurants dish dishes nearby near filling light healthy tasty delicious cheap affordable high protein grilled fried steamed spicy sweet savory savoury vegetarian vegan lunch dinner breakfast snack snacks style under below above least at most calories calorie kcal grams gram g php pesos peso km within distance more less than and with for from in a an the is are of to i can you like eat have eating or without no".split())
 GENERIC.update("heavy heavier hearty big large larger substantial satisfying lighter small smaller lowest highest low lower higher best what whats which how many much does do has contains contain tell about it its this that would could should my today now naman ako ko gusto ba ang ng sa mga po please nutrition macros carbohydrate carbohydrates carbs fat fats price cost costs prices amount total s pls there available offer suggestions recommendations cal magkano".split())
 GENERIC.update({"instead", "same", "but"})
+# Words of a question about places ("where is the nearest Jollibee", "is KFC close by").
+GENERIC.update("where wheres nearest closest close far how located location locations branch branches store "
+               "stores outlet outlets around here there any by".split())
 # Words that describe the request rather than a dish ("highest protein item", "low carb options").
 GENERIC.update("item items menu thing things ones top rank ranked ranking most least fewest greatest richest "
                "biggest smallest maximum minimum max min per serving servings carb carbohydrate protein "
