@@ -213,7 +213,9 @@ class GooglePlacesDiscovery:
                     "regionCode": "PH", "languageCode": "en"}
         else:
             method = "searchNearby"
-            body = {"includedPrimaryTypes": ["restaurant"],
+            # includedTypes, not includedPrimaryTypes: chains are filed under "fast_food_restaurant",
+            # which a primary-type filter for "restaurant" leaves out.
+            body = {"includedTypes": ["restaurant"],
                     "rankPreference": "POPULARITY" if spread_map else "DISTANCE", "maxResultCount": 20,
                     "locationRestriction": {"circle": circle}, "languageCode": "en"}
         places, from_cache = await self._places(method, body)

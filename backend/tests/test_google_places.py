@@ -24,7 +24,7 @@ def places_client():
             assert payload["textQuery"] == "mcdonalds"
         else:
             assert request.url.path.endswith(":searchNearby")
-            assert payload["includedPrimaryTypes"] == ["restaurant"]
+            assert payload["includedTypes"] == ["restaurant"] and "includedPrimaryTypes" not in payload
             assert payload["locationRestriction"]["circle"]["radius"] == 2000
         assert "places.userRatingCount" in request.headers["X-Goog-FieldMask"].split(",")
         restaurant = {

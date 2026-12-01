@@ -33,14 +33,14 @@ from app.schemas import (
     SearchConstraints,
 )
 from app.security import sanitize_user_text, unescape_for_parsing, validate_macro_physics
-from app.services.brand_matcher import BrandRegistry
+from app.services.brand_matcher import BrandRegistry, normalize_brand
 from app.services.embedder import Embedder, to_pgvector_literal
 from app.services.generator import GroundedGenerator
 from app.services.overpass_client import (
     EARTH_RADIUS_KM, BranchDiscoveryService, DiscoveryResult, bounding_box, haversine_km,
 )
 from app.services.discovery_fallback import OsmFirstDiscovery
-from app.services.google_places import GooglePlacesDiscovery
+from app.services.google_places import GooglePlacesDiscovery, PlacesUnavailable
 from app.services.query_parser import QueryParser
 from app.services.food_matching import (
     catalog_exclusion, catalog_patterns, descriptor_terms, question_field, search_order, search_terms,
@@ -55,6 +55,7 @@ TOP_K = 5
 MAP_PIN_LIMIT = 500
 RANKED_LIMIT = 10          # chat cards for "highest protein ..." style questions
 CHAT_MATCH_LIMIT = 200     # chat cards for plain food searches ("chicken"); Search shows every match
+NEARBY_BRAND_LOOKUPS = 5  # covered restaurants looked up by name for a general "near me" search
 SUGGESTION_CANDIDATES = 20  # rows the optional LLM may choose a suggestion from
 BRAND_NAME_SQL = text("SELECT MIN(brand_name) FROM nutrition_catalog WHERE brand_slug = :slug")
 DEFAULT_SEMANTIC_QUERY = "filling meal"
@@ -652,7 +653,7 @@ class HybridRagService:
 
         # Stage 1: discovery (Overpass or cache).
         brand_filter = {"brand": constraints.target_brand} if _takes_google_options(self.discovery) else {}
-        discoveries = [await self.discovery.ensure_branches(session, lat, lng, constraints.max_distance_km, **brand_filter)]
+        discoveries = [await self._discover(session, lat, lng, constraints.max_distance_km, constraints, brand_filter)]
         if discoveries[0].source == "live" and discoveries[0].places is None:
             await self.brands.refresh(session)
         else:
@@ -679,7 +680,7 @@ class HybridRagService:
             for note, relaxed in relaxation_ladder(constraints):
                 if relaxed.max_distance_km > constraints.max_distance_km and len(discoveries) == 1:
                     discoveries.append(
-                        await self.discovery.ensure_branches(session, lat, lng, relaxed.max_distance_km, **brand_filter)
+                        await self._discover(session, lat, lng, relaxed.max_distance_km, relaxed, brand_filter)
                     )
                 attempts += 1
                 relaxation.steps.append(note)
@@ -775,6 +776,39 @@ class HybridRagService:
         if not _DISTANCE_WORDS.search(plain):
             updates["max_distance_km"] = previous.max_distance_km
         return constraints.model_copy(update={**updates, "semantic_query": " ".join(semantic.split())[:500]})
+
+    async def _discover(self, session: AsyncSession, lat: float, lng: float, radius_km: float,
+                        constraints: SearchConstraints, brand_filter: dict) -> DiscoveryResult:
+        """Branches around the pin for a "near me" search.
+
+        Google's nearby search returns at most 20 places, nearest first, so in a busy area the list
+        can be all restaurants CalCipher doesn't cover. When the user names no restaurant, the
+        covered restaurants whose menus match the request are also looked up by name (a few at
+        most, each cached), and their branches are added."""
+        result = await self.discovery.ensure_branches(session, lat, lng, radius_km, **brand_filter)
+        if constraints.target_brand or not brand_filter or result.places is None:
+            return result
+        found = {p["matched_brand_slug"] for p in result.places if p.get("matched_brand_slug")}
+        page = await rank_catalog(session, constraints, limit=CHAT_MATCH_LIMIT)
+        counts: dict[str, int] = {}
+        for item in page.items:  # ranked order when ranking, so the best-matching brands come first
+            slug = normalize_brand(item.brand_name)
+            counts[slug] = counts.get(slug, 0) + 1
+        order = list(counts) if effective_ranking(constraints) else sorted(counts, key=lambda s: -counts[s])
+        places = {p["place_id"]: p for p in result.places}
+        for slug in [s for s in order if s not in found][:NEARBY_BRAND_LOOKUPS]:
+            try:
+                lookup = await self.discovery.ensure_branches(session, lat, lng, radius_km, brand=slug)
+            except PlacesUnavailable as exc:
+                result.error = f"brand lookup stopped: {exc}"[:300]
+                break
+            for place in lookup.places or []:
+                if place.get("matched_brand_slug") == slug:
+                    places.setdefault(place["place_id"], place)
+        result.places = list(places.values())
+        result.fetched_count = len(result.places)
+        result.matched_count = sum(bool(p.get("matched_brand_slug")) for p in result.places)
+        return result
 
     async def _nearest_branches(self, session: AsyncSession, lat: float, lng: float, brand: str,
                                 radius_km: float, places: list[dict] | None) -> list[dict]:
