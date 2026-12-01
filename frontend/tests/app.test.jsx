@@ -690,3 +690,18 @@ describe("searching inside a restaurant menu", () => {
     expect(screen.getByText("No items match “lasagna”. Try a shorter word.")).toBeTruthy();
   });
 });
+
+it("gives the home-screen web app real, opaque icons", () => {
+  const html = readFileSync("index.html", "utf8");
+  const touch = html.match(/<link rel="apple-touch-icon"[^>]*href="([^"]+)"/)?.[1];
+  expect(touch).toBe("/apple-touch-icon.png");
+  const png = readFileSync(`public${touch}`);
+  expect(png.subarray(1, 4).toString()).toBe("PNG");
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+  expect(png[25]).toBe(2); // colour type 2 = RGB with no alpha channel, so iOS shows it as is
+  expect(html).toContain('name="apple-mobile-web-app-title" content="CalCipher"');
+  const manifest = JSON.parse(readFileSync("public/site.webmanifest", "utf8"));
+  for (const icon of manifest.icons) expect(readFileSync(`public${icon.src}`).length).toBeGreaterThan(0);
+  expect(manifest.icons.some(icon => icon.purpose === "maskable")).toBe(true);
+  expect(readFileSync("public/favicon.ico").length).toBeGreaterThan(0);
+});
