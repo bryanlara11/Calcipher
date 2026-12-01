@@ -28,7 +28,7 @@ class LLMClient(Protocol):
 
 
 class GeminiClient:
-    def __init__(self, api_key: str, model: str = "gemini-2.5-flash", timeout_s: float = 12.0) -> None:
+    def __init__(self, api_key: str, model: str = "gemini-3.5-flash-lite", timeout_s: float = 25.0) -> None:
         from google import genai  # deferred: optional dependency at import time
 
         self._client = genai.Client(api_key=api_key)
@@ -58,12 +58,15 @@ class GeminiClient:
         return text
 
     async def generate_json(self, system: str, prompt: str, schema: type[BaseModel]) -> dict[str, Any]:
+        # Send a plain JSON Schema: the API rejects the `additionalProperties` that a model with
+        # extra="forbid" produces under `response_schema`. The reply is validated against the
+        # Pydantic model by the caller anyway.
         text = await self._generate(
             system,
             prompt,
             temperature=0.0,
             response_mime_type="application/json",
-            response_schema=schema,
+            response_json_schema=schema.model_json_schema(),
         )
         try:
             data = json.loads(text)
@@ -74,4 +77,5 @@ class GeminiClient:
         return data
 
     async def generate_text(self, system: str, prompt: str) -> str:
-        return await self._generate(system, prompt, temperature=0.2, max_output_tokens=600)
+        # Newer Gemini models spend part of the output budget on reasoning, so leave room for it.
+        return await self._generate(system, prompt, temperature=0.2, max_output_tokens=4096)

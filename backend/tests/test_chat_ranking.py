@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.models import NutritionCatalog
-from app.schemas import SearchConstraints
+from app.schemas import CatalogItem, SearchConstraints
 from app.security import MacroPhysicsError
 from app.services.brand_matcher import BrandMatcher, BrandRegistry
 from app.services.brand_matcher import load_brand_matcher
@@ -172,6 +172,99 @@ async def test_llm_can_only_point_at_a_retrieved_item(db_session):
     assert chosen.answer.startswith(f"Suggested match: {picked['food_item']} — {picked['brand_name']}.")
     ranked = await ask(service, db_session, "highest protein item in kfc")
     assert "Suggested match" not in ranked.answer  # rankings are SQL-ordered; the model is not consulted
+
+
+class _WritingLLM:
+    """Stub Gemini that writes replies; records the prompts it was given."""
+
+    def __init__(self, reply=None, error=None):
+        self.reply, self.error, self.prompts = reply, error, []
+
+    async def generate_text(self, system, prompt):
+        assert "Copy every number exactly" in system and "<retrieved_records>" in prompt
+        self.prompts.append(prompt)
+        if self.error:
+            raise self.error
+        return self.reply(prompt) if callable(self.reply) else self.reply
+
+    async def generate_json(self, system, prompt, schema):
+        return {"recommended_item_id": None}
+
+
+@pytest.mark.db
+async def test_llm_writes_the_reply_from_retrieved_records(db_session):
+    service = await _menu(db_session)
+    llm = _WritingLLM("The McChicken from McDonald's has 400 kcal and 14 g protein per 1 serving, "
+                      "and KFC's Chicken Hot Shots has 300 kcal.")
+    service.generator = GroundedGenerator(llm)
+    reply = await ask(service, db_session, "chicken under 500 kcal")
+    assert reply.answer.startswith("The McChicken from McDonald's has 400 kcal")
+    assert reply.answer.endswith("Source values are pending review.")
+    assert reply.inspector.generator_used == "llm"
+    assert {i.food_item for i in reply.menu_matches} == {"Chicken Hot Shots", "McChicken", "Chicken Inasal Pecho"}
+    prompt = llm.prompts[0]
+    assert "Chicken Inasal Pecho" in prompt and "Peach Mango Pie" not in prompt and "Big Mac" not in prompt
+    assert "with at most 500 kcal" in prompt  # the applied limit is stated to the model
+
+
+@pytest.mark.db
+async def test_llm_reply_with_an_invented_number_falls_back_to_the_template(db_session):
+    service = await _menu(db_session)
+    expected = (await ask(service, db_session, "chicken under 500 kcal")).answer  # no LLM: template
+    for invented in ["The McChicken is only 350 kcal.", "Chicken Hot Shots has 25 g protein.",
+                     "Try the McChicken, about 1,200 kcal for two."]:
+        service.generator = GroundedGenerator(_WritingLLM(invented))
+        reply = await ask(service, db_session, "chicken under 500 kcal")
+        assert reply.answer == expected and reply.inspector.generator_used == "template"
+
+
+@pytest.mark.db
+async def test_llm_failure_keeps_the_template_answer(db_session):
+    from app.services.llm import LLMError
+    service = await _menu(db_session)
+    expected = (await ask(service, db_session, "highest protein item in kfc")).answer
+    service.generator = GroundedGenerator(_WritingLLM(error=LLMError("quota")))
+    reply = await ask(service, db_session, "highest protein item in kfc")
+    assert reply.answer == expected and reply.inspector.generator_used == "template"
+
+
+@pytest.mark.db
+async def test_llm_ranked_reply_keeps_sql_order_notes_and_missing_count(db_session):
+    service = await _menu(db_session)
+    llm = _WritingLLM("At KFC, the Zinger Chicken Sandwich has the most protein at 32 g (520 kcal, 1 serving), "
+                      "followed by the Famous Bowl at 26 g.")
+    service.generator = GroundedGenerator(llm)
+    reply = await ask(service, db_session, "highest protein item in kfc")
+    assert [i.food_item for i in reply.menu_matches] == ["Zinger Chicken Sandwich", "Famous Bowl", "Chicken Hot Shots"]
+    assert reply.answer.startswith("At KFC, the Zinger Chicken Sandwich has the most protein at 32 g")
+    assert "1 matching item doesn’t list protein, so it isn’t ranked." in reply.answer
+    prompt = llm.prompts[0]
+    assert prompt.index("Zinger Chicken Sandwich") < prompt.index("Famous Bowl") < prompt.index("Chicken Hot Shots")
+    assert "ranked by protein, highest first" in prompt and "Coleslaw" not in prompt
+
+
+@pytest.mark.db
+async def test_llm_answers_a_fact_question_from_the_matching_record(db_session):
+    service = await _menu(db_session)
+    service.generator = GroundedGenerator(_WritingLLM("Jollibee's Jolly Spaghetti has 480 kcal per 1 serving."))
+    reply = await ask(service, db_session, "how many calories are in jolly spaghetti")
+    assert reply.answer.startswith("Jollibee's Jolly Spaghetti has 480 kcal") and reply.inspector.generator_used == "llm"
+    assert [i.food_item for i in reply.catalog_answers] == ["Jolly Spaghetti"]
+    service.generator = GroundedGenerator(_WritingLLM("Jolly Spaghetti has 520 kcal."))
+    fallback = await ask(service, db_session, "how many calories are in jolly spaghetti")
+    assert "Jolly Spaghetti: 480 kcal." in fallback.answer and "520" not in fallback.answer
+
+
+def test_grounding_allows_only_record_limit_count_and_user_numbers():
+    from app.services.generator import allowed_numbers, answer_grounded
+    item = CatalogItem(item_id="1", brand_name="KFC", food_item="2-pc Chicken & Rice", calories=733, protein_g=42,
+                       carbs_g=None, fat_g=31, serving_size="1 of 10 servings", is_verified=False,
+                       source_post_url=None, price_php=None, price_source_url=None)
+    allowed = allowed_numbers([item], SearchConstraints(max_calories=800), extra=[12], user_text="meal for 2 people")
+    assert answer_grounded("The 2-pc Chicken & Rice has 733 kcal and 42 g protein (1 of 10 servings).", allowed)
+    assert answer_grounded("12 items match under your 800 kcal limit.", allowed)
+    assert not answer_grounded("It has about 30 g of carbs.", allowed)
+    assert not answer_grounded("That is 1,466 kcal for two orders.", allowed)
 
 
 def test_parser_reads_rankings_limits_and_spacing():

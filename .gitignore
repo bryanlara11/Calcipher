@@ -21,3 +21,6 @@ backend/.pgdata/
 backend/source-data/
 *.session
 session-*
+
+# RAGAS evaluation environment
+eval/.venv/

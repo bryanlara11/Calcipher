@@ -41,7 +41,9 @@ from app.services.query_parser import QueryParser
 from app.services.food_matching import (
     catalog_exclusion, catalog_patterns, descriptor_terms, food_pattern, question_field, search_order, search_terms,
 )
-from app.services.meal_answers import direct_answer, help_answer, menu_answer, snack_answer, unstored_answer
+from app.services.meal_answers import (
+    NUTRIENT_LABELS, describe_limits, direct_answer, help_answer, menu_answer, snack_answer, unstored_answer,
+)
 from app.services.query_parser import mentions_location, unknown_place, unstored_nutrients
 
 TOP_K = 5
@@ -452,6 +454,31 @@ def _catalog_items(rows) -> list[CatalogItem]:
     ]
 
 
+WRITER_CONTEXT = 10  # top-ranked rows the LLM may write about (cards still show every match)
+
+
+def _catalog_summary(page: CatalogPage, constraints: SearchConstraints, ranking: NutrientRanking | None,
+                     missing: int, brand_name: str | None, terms: str, shown: int) -> str:
+    """Facts about the search for the answer writer, all computed by SQL and code."""
+    limits = describe_limits(constraints)
+    parts = [f"{page.total} menu item{'s' if page.total != 1 else ''} in the catalog match"
+             + (f" the food words “{terms}”" if terms else "")
+             + (f" at {brand_name}" if brand_name else "")
+             + (f" with {', '.join(limits)}" if limits else "") + "."]
+    if ranking:
+        label = NUTRIENT_LABELS[ranking.field]
+        parts.append(f"They are ranked by {label}, {'highest' if ranking.direction == 'desc' else 'lowest'} first.")
+        if missing:
+            parts.append(f"{missing} other matching item{'s' if missing != 1 else ''} do not list {label} "
+                         "and are left out of the ranking.")
+    if page.total > shown:
+        parts.append(f"Only the first {shown} are given below; the app shows the rest as cards.")
+    if page.dropped:
+        parts.append("No menu names mention " + " or ".join(page.dropped) + ", so that word was ignored.")
+    parts.append("No record has a checked price unless price_php is present.")
+    return " ".join(parts)
+
+
 def relaxation_ladder(c: SearchConstraints) -> list[tuple[str, SearchConstraints]]:
     """Explicit calorie, protein, price and distance limits remain hard constraints.
 
@@ -540,7 +567,7 @@ class HybridRagService:
         validate_macro_physics(constraints)
         t = lap("parse", t0)
 
-        def direct_reply(answer, items=None):
+        def direct_reply(answer, items=None, generator_used="template"):
             timings["total"] = round((time.perf_counter() - t0) * 1000, 2)
             return ChatResponse(answer=answer, results=[], catalog_answers=items or [],
                 relaxation=RelaxationInfo(final_constraints=constraints),
@@ -548,7 +575,7 @@ class HybridRagService:
                     injection_flags=sanitized.flags, parser_used=parsed.parser_used, parser_warnings=parsed.warnings,
                     constraints=constraints, discovery=[], embedder=self.embedder.name, candidate_count=0,
                     catalog_candidate_count=len(items or []), retrieval_attempts=0,
-                    generator_used="template", timings_ms=timings))
+                    generator_used=generator_used, timings_ms=timings))
 
         greeting = help_answer(message)
         if greeting:
@@ -567,6 +594,17 @@ class HybridRagService:
             if not patterns and constraints.target_brand is None:
                 return direct_reply("Which dish or restaurant do you mean? For example: ‘How many calories are in Conti’s Lemon Squares?’")
             items = (await rank_catalog(session, constraints, limit=5)).items
+            label = {"protein_g": "protein", "carbs_g": "carbohydrates", "fat_g": "fat"}.get(fact, fact)
+            written = await self.generator.write(
+                sanitized.text, items, constraints,
+                f"The user asked about the {label} of a specific dish. These {len(items)} catalog entries are the "
+                "closest matches by name; answer from the entry that fits the question and mention others only if "
+                "it is unclear which one the user means. A null value means the source does not list it. "
+                "Prices are only known when price_php is present.",
+                counts=[len(items)])
+            if written is not None:
+                pending = " Source values are pending review." if any(not i.is_verified for i in items) else ""
+                return direct_reply(written + pending, items, "llm")
             return direct_reply(direct_answer(items, fact), items)
 
         # Chat searches every restaurant's menu, like Search. The pin is used only when asked
@@ -695,7 +733,28 @@ class HybridRagService:
             words = " or ".join(f"“{word}”" for word in page.dropped)
             answer = f"No menu names mention {words}, so these results match your other words.\n{answer}"
         generator_used = "template"
-        if ranking is None and page.items:
+        if page.items:
+            shown = page.items[:WRITER_CONTEXT]
+            written = await self.generator.write(
+                sanitized.text, shown, constraints,
+                _catalog_summary(page, constraints, ranking, missing, brand_name, terms, len(shown)),
+                counts=[page.total, missing, len(shown)])
+            if written is not None:
+                notes = []
+                if ranking and missing:
+                    label = NUTRIENT_LABELS[ranking.field]
+                    notes.append(f"{missing} matching item{'s' if missing != 1 else ''} "
+                                 f"{'don’t' if missing != 1 else 'doesn’t'} list {label}, so "
+                                 f"{'they aren’t' if missing != 1 else 'it isn’t'} ranked.")
+                if any(not item.is_verified for item in shown):
+                    notes.append("Source values are pending review.")
+                prefix = ""
+                if page.dropped:
+                    prefix = "No menu names mention " + " or ".join(f"“{w}”" for w in page.dropped) + \
+                             ", so these results match your other words.\n"
+                answer = prefix + written + ("\n" + " ".join(notes) if notes else "")
+                generator_used = "llm"
+        if generator_used == "template" and ranking is None and page.items:
             # The model may only point at one retrieved row; the answer text stays database-built.
             pick = await self.generator.pick(sanitized.text, page.items[:SUGGESTION_CANDIDATES])
             if pick is not None:
