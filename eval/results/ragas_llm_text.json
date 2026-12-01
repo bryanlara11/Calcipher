@@ -1,0 +1,133 @@
+{
+ "summary": {
+  "judge_model": "gemini-3.1-flash-lite",
+  "answers": 20,
+  "scored": 20,
+  "mean": 0.98,
+  "min": 0.8,
+  "max": 1.0,
+  "perfect": 18
+ },
+ "rows": [
+  {
+   "id": "Q01",
+   "category": "food with calorie limit",
+   "faithfulness_llm_text": 1.0,
+   "text": "Chicken ala Bone from Andok's has 239 calories per 1pc. Chicken ala Bone Meal from Andok's contains 496 calories per 1 serving. Chicken BBQ from Andok's provides 465 calories per 1pc. Litson Manok from Andok's has 366 calories per Quarter. Chicken Burrito from Army Navy has 388 calories per 1 serving."
+  },
+  {
+   "id": "Q02",
+   "category": "food with calorie limit",
+   "faithfulness_llm_text": 1.0,
+   "text": "You can choose Adobo Rice from Andok's with 665 calories for 1 serving. Another option is the Barbecue Meal from Andok's with 514 calories for Kasim. You may also like the Barbecue Meal from Andok's with 684 calories for Liempo. Consider trying Beef Tapa from Andok's with 646 calories for 1 serving. Finally, Bistsix Rice from Andok's has 505 calories for 1 serving."
+  },
+  {
+   "id": "Q03",
+   "category": "food with calorie limit",
+   "faithfulness_llm_text": 1.0,
+   "text": "You can choose the Dokito Burger (Original) from Andok's with 552 calories per 1 pc or the Dokito Burger (Spicy) from Andok's with 514 calories per 1 pc. Another option is the Classic Burger from Army Navy with 511 calories per 1 serving. You might also like the Plant Based Classic Burger from Army Navy with 561 calories per 1 serving or the Bacon Burger from Ate Rica's Bacsilog with 400 calories per 1 serving."
+  },
+  {
+   "id": "Q04",
+   "category": "food with calorie limit",
+   "faithfulness_llm_text": 1.0,
+   "text": "You can choose City Cafe French Vanilla Cappuccino (Large, 16 oz) from 7-Eleven with 123 calories, City Cafe Mochaccino (Large, 16 oz) from 7-Eleven with 122 calories, or City Cafe Spanish Latte (Large, 16 oz) from 7-Eleven with 118 calories. Another option is Americano from Angkan with 0 calories and a serving size of Tall. You can also try Hinayo Cold Brew from Angkan with 0 calories and a serving size of 1 serving."
+  },
+  {
+   "id": "Q05",
+   "category": "food with calorie limit",
+   "faithfulness_llm_text": 1.0,
+   "text": "You can choose Spaghetti from Andok's with 335 calories per 1 serving. Another option is Super Cheesy Spaghetti Supreme (with drink) from Greenwich with 401 calories. You might also like Jolly Spaghetti Meal from Jollibee with 549 calories per 1 serving. Mix and Match Jolly Spaghetti (main only) from Jollibee has 292 calories. Finally, Pepper Cream Chicken Fillet with Jolly Spaghetti Meal from Jollibee contains 596 calories per 1 serving."
+  },
+  {
+   "id": "Q06",
+   "category": "food with calorie limit",
+   "faithfulness_llm_text": 0.8,
+   "text": "Curly Fries from Army Navy has 323 calories for 1 serving. Freedom Fries from Army Navy has 287 calories. Fish & Fries from BonChon has 374 calories for 1 serving. Large Flavored Krispy Fries from BonChon has 231 calories for 1 serving. Regular Flavored Krispy Fries from BonChon has 177 calories for 1 serving."
+  },
+  {
+   "id": "Q07",
+   "category": "ranking",
+   "faithfulness_llm_text": 1.0,
+   "text": "The Zinger Burger Fully Loaded Box at KFC has 1322 calories, 48.0 g of protein, 125.0 g of carbs, and 70.0 g of fat per 1 serving. The Bucket of 6 + Spag Platter at KFC has 866 calories, 46.0 g of protein, 86.0 g of carbs, and 38.0 g of fat per 1 of 3 servings. The 2-pc Fully Loaded Box at KFC has 869 calories, 44.0 g of protein, 92.0 g of carbs, and 36.0 g of fat per 1 serving. The Bucket of 10 + 2 Fixin Super Platter at KFC has 794 calories, 44.0 g of protein, 64.0 g of carbs, and 40.0 g of fat per 1 of 5 servings. The 2-pc Chicken & Rice at KFC has 733 calories, 42.0 g of protein, 73.0 g of carbs, and 31.0 g of fat per 1 serving."
+  },
+  {
+   "id": "Q08",
+   "category": "ranking",
+   "faithfulness_llm_text": 1.0,
+   "text": "The lowest calorie item at Jollibee is Hot Fresh Brew with 0 calories per 1 serving. Lettuce & Tomato from Jollibee has 5 calories per 1 serving. Hot Chocolate from Jollibee has 90 calories per 1 serving. Regular Iced Latte from Jollibee has 100 calories per 1 serving. Regular Iced Mocha from Jollibee has 131 calories per 1 serving."
+  },
+  {
+   "id": "Q09",
+   "category": "ranking",
+   "faithfulness_llm_text": 1.0,
+   "text": "You can try the Bucket of 15 from KFC, which has 589 calories, 42.0g protein, 33.0g carbs, and 32.0g fat per 1 of 7 servings. Another option is the Bucket of 10 from KFC, containing 549 calories, 39.0g protein, 31.0g carbs, and 30.0g fat per 1 of 5 servings. You might also like the Bucket of 20 from KFC, offering 555 calories, 39.0g protein, 32.0g carbs, and 31.0g fat per 1 of 10 servings. The Bucket of 6 from KFC provides 559 calories, 39.0g protein, 32.0g carbs, and 31.0g fat per 1 of 3 servings. Finally, the Bucket of 8 from KFC has 558 calories, 39.0g protein, 32.0g carbs, and 31.0g fat per 1 of 4 servings."
+  },
+  {
+   "id": "Q10",
+   "category": "ranking",
+   "faithfulness_llm_text": 1.0,
+   "text": "Chicken Chops from KFC has 272 calories and 1.0 g of fat per 1 serving. Chicken Butter Rice from KFC has 513 calories and 3.0 g of fat per 1 serving. Chicken Burger from KFC has 215 calories and 9.0 g of fat per 1 serving. a.m. Chicken Cheesedog Bowl from KFC has 644 calories and 10.0 g of fat per 1 serving. Chicken Cheeseburger from KFC has 253 calories and 12.0 g of fat per 1 serving."
+  },
+  {
+   "id": "Q11",
+   "category": "ranking",
+   "faithfulness_llm_text": 1.0,
+   "text": "The Litson Manok at Andok's has 1690 calories for an Original Jumbo serving. The Liempo at Andok's contains 1664 calories for a Whole serving. The Litson Baka at Andok's provides 1426 calories for a Whole serving. The Litson Kawali at Andok's has 1383 calories for a Whole serving. The Pork Sinigang at Andok's contains 1374 calories for a Whole serving."
+  },
+  {
+   "id": "Q12",
+   "category": "ranking",
+   "faithfulness_llm_text": 1.0,
+   "text": "Medium Coke Zero from McDonald's has 0 calories for 1 serving. Americano from McDonald's has 2 calories for 1 serving. Iced Americano from McDonald's has 2 calories for 1 serving. McCafé Iced Coffee Black from McDonald's has 2 calories for 1 serving. Regular Premium Roast Coffee from McDonald's has 2.4 calories for 1 serving."
+  },
+  {
+   "id": "Q14",
+   "category": "browse",
+   "faithfulness_llm_text": 1.0,
+   "text": "Try the Bingsu (Mango Cheesecake, Chocolate Brownie or Strawberry Oreo) from BonChon at 103 calories for 1 serving. You can also get the Regular Crispy Fries from KFC with 107 calories, protein_g 2.0, carbs_g 17.0, and fat_g 4.0 for 1 serving. Another option is the Big Bite Junior Hotdog from 7-Eleven containing 110 calories with protein_g 6.0. Chowking offers Siomai (4 pieces) at 114 calories and Buchi (1 piece) at 125 calories."
+  },
+  {
+   "id": "Q15",
+   "category": "browse",
+   "faithfulness_llm_text": 1.0,
+   "text": "You can order Nachos from Army Navy with 589 calories per 1 serving, or choose the Spam and Egg Sandwich from Army Navy containing 587 calories per 1 serving. Auntie Anne's offers the Nuggets Combo at 576 calories per 1 serving, while BonChon has the Spicy Deluxe Sandwich with 576 calories per 1 serving. Finally, Army Navy provides the Plant Based Classic Burger at 561 calories per 1 serving."
+  },
+  {
+   "id": "Q17",
+   "category": "single dish fact",
+   "faithfulness_llm_text": 1.0,
+   "text": "Lemon Squares (per piece) from Conti's has 51 calories per piece (shelf-tag transcription). Protein, carbs, and fat are not listed."
+  },
+  {
+   "id": "Q18",
+   "category": "single dish fact",
+   "faithfulness_llm_text": 1.0,
+   "text": "The 2-pc Chicken & Rice from KFC contains 42.0g of protein per 1 serving. This meal also has 733 calories, 73.0g of carbs, and 31.0g of fat per 1 serving."
+  },
+  {
+   "id": "Q19",
+   "category": "single dish fact",
+   "faithfulness_llm_text": 1.0,
+   "text": "The Bacon Cheesy Yumburger Meal from Jollibee has 585 calories per 1 serving. The Jolly Spaghetti with Cheesy Yumburger Meal from Jollibee has 677 calories per 1 serving. The Jolly Spaghetti with Yumburger Meal from Jollibee has 668 calories per 1 serving. The Mix and Match Cheesy Yumburger (main only) from Jollibee has 310 calories. The Mix and Match Yumburger (main only) from Jollibee has 301 calories."
+  },
+  {
+   "id": "Q20",
+   "category": "single dish fact",
+   "faithfulness_llm_text": 1.0,
+   "text": "The Zinger Burger at KFC has 710 calories, 23.0 g protein, 46.0 g carbs, and 48.0 g fat for 1 serving. Other options include the Ala King Zinger Steak Bucket (Ala Carte) with 424 calories, 17.0 g protein, 16.0 g carbs, and 32.0 g fat for 1 of 4 servings, and the Zinger Burger Fully Loaded Box with 1322 calories, 48.0 g protein, 125.0 g carbs, and 70.0 g fat for 1 serving. You can also choose the Zinger Steak with 951 calories, 27.0 g protein, 130.0 g carbs, and 36.0 g fat for 1 serving, or the Zinger Steak Fully Loaded Box with 1036 calories, 42.0 g protein, 95.0 g carbs, and 54.0 g fat for 1 serving."
+  },
+  {
+   "id": "Q21",
+   "category": "single dish fact",
+   "faithfulness_llm_text": 1.0,
+   "text": "Since there are several options for a Chickenjoy, here are the closest matches from Jollibee. The 1pc Breakfast Chickenjoy has 723 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy Meal with Rice and Drink has 692 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy with Burger Steak Meal with Rice and Drink has 826 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy with Jolly Spaghetti Meal with Drink has 770 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy with Mashed Potato Meal with Rice and Drink has 792 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed."
+  },
+  {
+   "id": "Q25",
+   "category": "out of scope",
+   "faithfulness_llm_text": 0.8,
+   "text": "The top choice for your request is the Chicken 'N' Corn Soup (side) from Shakey's with 80 calories. Protein is not listed, carbs are not listed, and fat is not listed."
+  }
+ ]
+}

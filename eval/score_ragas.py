@@ -24,7 +24,9 @@ import time
 from pathlib import Path
 
 EVAL_DIR = Path(__file__).resolve().parent
-JUDGE_MODEL = os.environ.get("RAGAS_JUDGE_MODEL", "gemini-3.5-flash")
+JUDGE_MODEL = os.environ.get("RAGAS_JUDGE_MODEL", "gemini-3.1-flash-lite")  # not the model that wrote the answers
+PRECISION_K = 5  # context precision is judged on the top 5 records to save free-tier quota
+LIMIT = int(os.environ.get("RAGAS_LIMIT", "0"))  # score only the first N answerable questions (smoke test)
 EMBED_MODEL = os.environ.get("RAGAS_EMBED_MODEL", "gemini-embedding-001")
 
 
@@ -53,7 +55,12 @@ async def main() -> None:
 
     rows = json.loads((EVAL_DIR / "results" / "answers.json").read_text(encoding="utf-8"))
     scored = []
+    stop = False
+    answerable = 0
     for row in rows:
+        if LIMIT and row["contexts"] and answerable >= LIMIT:
+            break
+        answerable += bool(row["contexts"])
         entry = {k: row[k] for k in ("id", "category", "question", "generator_used")}
         entry["contexts"] = len(row["contexts"])
         if not row["contexts"]:
@@ -66,7 +73,7 @@ async def main() -> None:
                                                 retrieved_contexts=row["contexts"])),
             ("answer_relevancy", relevancy, dict(user_input=row["question"], response=row["answer"])),
             ("context_precision", precision, dict(user_input=row["question"], response=row["answer"],
-                                                  retrieved_contexts=row["contexts"])),
+                                                  retrieved_contexts=row["contexts"][:PRECISION_K])),
         ):
             for attempt in range(5):
                 try:
@@ -74,11 +81,22 @@ async def main() -> None:
                     entry[name] = round(float(result.value), 4)
                     break
                 except Exception as exc:  # quota / overload: back off and retry
-                    wait = 20 * (attempt + 1)
+                    if "PerDay" in str(exc):
+                        print("Daily free-tier quota reached; saving partial results.")
+                        stop = True
+                        break
+                    wait = 30 * (attempt + 1)
                     print(f"  {row['id']} {name} failed ({type(exc).__name__}: {str(exc)[:80]}); retry in {wait}s")
                     time.sleep(wait)
             else:
                 entry[name] = None
+            if stop:
+                break
+            await asyncio.sleep(3)
+        if stop:
+            entry["scored"] = False
+            scored.append(entry)
+            break
         entry["scored"] = True
         scored.append(entry)
         print(row["id"], {k: entry.get(k) for k in ("faithfulness", "answer_relevancy", "context_precision")})
@@ -89,7 +107,8 @@ async def main() -> None:
                 "min": min(values) if values else None, "max": max(values) if values else None}
 
     done = [e for e in scored if e["scored"]]
-    result = {"judge_model": JUDGE_MODEL, "embedding_model": EMBED_MODEL,
+    result = {"judge_model": JUDGE_MODEL, "embedding_model": EMBED_MODEL, "precision_top_k": PRECISION_K,
+              "stopped_at_daily_quota": stop,
               "questions": len(rows), "scored": len(done),
               "metrics": {m: summary([e.get(m) for e in done])
                           for m in ("faithfulness", "answer_relevancy", "context_precision")},

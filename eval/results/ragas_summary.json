@@ -1,0 +1,130 @@
+{
+ "judge_model": "gemini-3.1-flash-lite",
+ "embedding_model": "gemini-embedding-001",
+ "precision_top_k": 5,
+ "stopped_at_daily_quota": false,
+ "questions": 25,
+ "scored": 21,
+ "metrics": {
+  "faithfulness": {
+   "n": 20,
+   "mean": 0.801,
+   "min": 0.625,
+   "max": 0.9333
+  },
+  "answer_relevancy": {
+   "n": 21,
+   "mean": 0.769,
+   "min": 0.5639,
+   "max": 0.9677
+  },
+  "context_precision": {
+   "n": 21,
+   "mean": 0.241,
+   "min": 0.0,
+   "max": 1.0
+  }
+ },
+ "by_category": {
+  "browse": {
+   "faithfulness": {
+    "n": 2,
+    "mean": 0.883,
+    "min": 0.8333,
+    "max": 0.9333
+   },
+   "answer_relevancy": {
+    "n": 3,
+    "mean": 0.746,
+    "min": 0.6297,
+    "max": 0.9677
+   },
+   "context_precision": {
+    "n": 3,
+    "mean": 0.167,
+    "min": 0.0,
+    "max": 0.5
+   }
+  },
+  "food with calorie limit": {
+   "faithfulness": {
+    "n": 6,
+    "mean": 0.806,
+    "min": 0.6667,
+    "max": 0.8333
+   },
+   "answer_relevancy": {
+    "n": 6,
+    "mean": 0.745,
+    "min": 0.6331,
+    "max": 0.8449
+   },
+   "context_precision": {
+    "n": 6,
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  },
+  "out of scope": {
+   "faithfulness": {
+    "n": 1,
+    "mean": 0.667,
+    "min": 0.6667,
+    "max": 0.6667
+   },
+   "answer_relevancy": {
+    "n": 1,
+    "mean": 0.637,
+    "min": 0.6367,
+    "max": 0.6367
+   },
+   "context_precision": {
+    "n": 1,
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "ranking": {
+   "faithfulness": {
+    "n": 6,
+    "mean": 0.763,
+    "min": 0.625,
+    "max": 0.8696
+   },
+   "answer_relevancy": {
+    "n": 6,
+    "mean": 0.771,
+    "min": 0.5639,
+    "max": 0.9676
+   },
+   "context_precision": {
+    "n": 6,
+    "mean": 0.254,
+    "min": 0.0,
+    "max": 1.0
+   }
+  },
+  "single dish fact": {
+   "faithfulness": {
+    "n": 5,
+    "mean": 0.837,
+    "min": 0.8,
+    "max": 0.9167
+   },
+   "answer_relevancy": {
+    "n": 5,
+    "mean": 0.836,
+    "min": 0.7021,
+    "max": 0.9623
+   },
+   "context_precision": {
+    "n": 5,
+    "mean": 0.407,
+    "min": 0.0,
+    "max": 1.0
+   }
+  }
+ }
+}
