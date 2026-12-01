@@ -9,7 +9,8 @@ import MealSearch, { buildMealQuery } from "../src/components/MealSearch.jsx";
 import ChatPanel, { MealResults, NutritionPanel } from "../src/components/ChatPanel.jsx";
 import { changeSystemTheme } from "./setup.js";
 import { branchKey, mergeListings } from "../src/components/mapListings.js";
-import { BranchPopup, MenuRecords } from "../src/components/MapPopup.jsx";
+import { BranchPopup, BrandMenu, MenuRecords } from "../src/components/MapPopup.jsx";
+import { menuMatcher } from "../src/menuSearch.js";
 import GoalBadge, { matchesNutritionGoals } from "../src/components/GoalBadge.jsx";
 import { FAVORITES_KEY } from "../src/favorites.js";
 import { PLAN_KEY, nutritionTotals } from "../src/mealPlan.js";
@@ -134,7 +135,7 @@ describe("meal search and cards", () => {
   });
   it("keeps unknown values unavailable and unchecked data visibly unverified", () => {
     render(<NutritionPanel item={sample} index={1} onLocate={vi.fn()} />);
-    expect(screen.getByText("Price unavailable")).toBeTruthy();
+    expect(screen.queryByText("Price unavailable")).toBeNull(); // a missing price is left out, not shown as a blank
     expect(screen.getByText(/Unverified; may contain OCR errors/)).toBeTruthy();
     expect(screen.getByText("serving size unavailable")).toBeTruthy();
     expect(screen.getByText("20.25 g")).toBeTruthy();
@@ -527,7 +528,7 @@ describe("home, goals and saved restaurants", () => {
     await userEvent.click(screen.getByRole("button", { name: "Find a meal" }));
     await userEvent.click(await screen.findByText("UI test fixture", { selector: "summary strong" }));
     await screen.findByText("Synthetic test bowl");
-    await userEvent.click(screen.getByText("Add to meal plan"));
+    await userEvent.click(screen.getByRole("button", { name: "Add Synthetic test bowl to meal plan" }));
     await userEvent.click(screen.getByRole("button", { name: "Save meal" }));
     await userEvent.click(screen.getByRole("link", { name: "Meal plan", exact: true }));
     expect(screen.getByRole("heading", { name: "Synthetic test bowl" })).toBeTruthy();
@@ -619,7 +620,8 @@ it("submits a genuine rating action and does not create a badge from one vote", 
   await waitFor(()=>expect(screen.getByRole("button",{name:"Find a meal"}).disabled).toBe(false));
   await userEvent.click(screen.getByRole("button",{name:"Find a meal"}));
   await userEvent.click(await screen.findByText("UI test fixture",{selector:"summary strong"}));
-  await userEvent.click(screen.getByText("Rate as a healthy choice"));
+  expect(screen.queryByText(/No community ratings/)).toBeNull(); // no empty rating line before anyone rates
+  await userEvent.click(screen.getByRole("button",{name:"Rate Synthetic test bowl"}));
   await userEvent.click(screen.getByRole("button",{name:"5 stars"}));
   await screen.findByText("5.0/5 · 1 community rating");
   const request = fetch.mock.calls.find(([url])=>url.includes("meal-ratings"));
@@ -657,4 +659,34 @@ it("shows a menu item's own note under its serving and leaves it out when there 
   const [withNote, withoutNote] = screen.getAllByRole("listitem");
   expect(within(withNote).getByText("With Rice and Drink").className).toBe("menu-note");
   expect(withoutNote.querySelector(".menu-note")).toBeNull();
+});
+
+describe("searching inside a restaurant menu", () => {
+  const menu = [
+    ["2-pc. Chickenjoy", "1 serving", "With Rice and Drink"], ["McChicken", "1 serving", null],
+    ["Apple Pie", "1 piece", null], ["Spaghetti", "1 serving", "Ala carte serving"],
+    ["Dumplings", "2 pieces", null], ["12pc Nuggets", "1 serving", null], ["Iced Tea", "Medium", null],
+  ].map(([food_item, serving_size, menu_note], i) => ({ ...sample, item_id: `m${i}`, food_item, serving_size, menu_note }));
+  const find = query => menu.filter(menuMatcher(query)).map(item => item.food_item);
+  it("matches parts of names, notes and piece counts the same way as Search", () => {
+    expect(find("chicken")).toEqual(["2-pc. Chickenjoy", "McChicken"]);
+    expect(find("rice")).toEqual(["2-pc. Chickenjoy"]);
+    for (const query of ["2pc", "2-pc", "2 pcs", "2 pieces"]) expect(find(query)).toEqual(["2-pc. Chickenjoy", "Dumplings"]);
+    expect(find("pie")).toEqual(["Apple Pie"]);
+    expect(find("tea")).toEqual(["Iced Tea"]);
+    expect(find("chicken 2pc")).toEqual(["2-pc. Chickenjoy"]);
+    expect(find("  ")).toHaveLength(menu.length);
+  });
+  it("filters a loaded menu as you type and says when nothing matches", async () => {
+    fetch.mockImplementation(async () => response({ brand_slug: "fixture", items: menu }));
+    render(<BrandMenu slug="fixture" includePending />);
+    const box = await screen.findByRole("searchbox", { name: "Search this menu" });
+    expect(box.getAttribute("placeholder")).toBe("Search 7 items");
+    await userEvent.type(box, "chicken");
+    expect(screen.getByRole("status").textContent).toBe("2 of 7 items");
+    expect(screen.getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual(["2-pc. Chickenjoy", "McChicken"]);
+    await userEvent.clear(box);
+    await userEvent.type(box, "lasagna");
+    expect(screen.getByText("No items match “lasagna”. Try a shorter word.")).toBeTruthy();
+  });
 });

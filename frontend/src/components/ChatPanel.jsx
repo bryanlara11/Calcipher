@@ -1,10 +1,9 @@
-import MealRating from "./MealRating.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Brand.jsx";
 import GoalBadge from "./GoalBadge.jsx";
 import FavoriteButton from "./FavoriteButton.jsx";
 import SourcePhoto from "./SourcePhoto.jsx";
-import AddToPlan from "./AddToPlan.jsx";
+import MenuActions from "./MenuActions.jsx";
 import { MenuRecords } from "./MapPopup.jsx";
 import { CatalogSearchResults } from "./CatalogBrands.jsx";
 import { formatCalories, formatGrams, knownMacros } from "../macros.js";
@@ -29,12 +28,12 @@ export function NutritionPanel({ item, index, onLocate, preview = false, goals, 
     {item.source_classification && <p className="mt-1 text-sm text-slate-mute">{SOURCE_LABELS[item.source_classification]}</p>}
     <div className="kcal-row"><strong className="num">{formatCalories(item)} <span>kcal</span></strong><span>Calories</span></div>
     {knownMacros(item).length > 0 && <dl className="nutrition-macros">{knownMacros(item).map(([name, value]) => <div key={name}><dt>{name}</dt><dd className="num">{formatGrams(value)}</dd></div>)}</dl>}
-    <div className="price-note">{item.price_php == null ? "Price unavailable" : `Source price ₱${item.price_php.toFixed(2)}`}
-      {item.price_php != null && <small>Branch prices may vary. {/^https?:\/\//i.test(item.price_source_url || "") && <a className="underline" href={item.price_source_url} target="_blank" rel="noreferrer">Price source</a>}</small>}
-    </div>
+    {item.price_php != null && <div className="price-note">Source price ₱{item.price_php.toFixed(2)}
+      <small>Branch prices may vary. {/^https?:\/\//i.test(item.price_source_url || "") && <a className="underline" href={item.price_source_url} target="_blank" rel="noreferrer">Price source</a>}</small>
+    </div>}
     <div className="nutrition-branch"><button type="button" className="nutrition-branch-link" onClick={() => onLocate(item)}><Icon name="pin" size={16} /><span>{item.poi_name}</span></button><span className="num text-slate-mute">{item.distance_km.toFixed(2)} km</span><FavoriteButton pin={item} saved={isFavorite?.(item)} onToggle={onToggleFavorite} /></div>
     {item.place_id && <p className="mt-2 text-sm text-slate-mute"><a className="underline" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: item.poi_name, query_place_id: item.place_id })}`}>View branch on Google Maps</a>{item.attributions?.map(a => <span key={a.provider}> · {a.provider}</span>)}</p>}
-    <MealRating item={item} /><AddToPlan item={item} />
+    <MenuActions item={item} />
     <p className="verification-note">{item.is_verified ? "Checked against source." : preview ? "Pending review; source values are not approved." : "Unverified; may contain OCR errors."} {/^https?:\/\//i.test(item.nutrition_source_url || item.source_post_url || "") && <a className="underline" href={item.nutrition_source_url || item.source_post_url} target="_blank" rel="noreferrer">Nutrition source</a>} {item.nutrition_source_url && /^https?:\/\//i.test(item.source_post_url || "") && <a className="underline" href={item.source_post_url} target="_blank" rel="noreferrer">Instagram brand post</a>} {item.collected_at && <span>Collected {item.collected_at}. </span>}{item.secondary_source_url !== item.nutrition_source_url && /^https?:\/\//i.test(item.secondary_source_url || "") && <a className="underline" href={item.secondary_source_url} target="_blank" rel="noreferrer">Collection source</a>}</p>
     <p className="mt-2 text-xs text-slate-mute">Brand nutrition; availability at this branch is not confirmed.</p>
   </article>;

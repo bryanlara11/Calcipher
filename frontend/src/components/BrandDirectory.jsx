@@ -42,7 +42,7 @@ function BrandMenuSection({ group, menuKey, open, onToggle, goals }) {
     });
   }
   return <div className="brand-menu-section">
-    <MenuToggle buttonRef={toggle} open={open} controls={id} name={group.name} onToggle={handleToggle} />
+    <div className="menu-toggle-bar"><MenuToggle buttonRef={toggle} open={open} controls={id} name={group.name} onToggle={handleToggle} /></div>
     {open && <div id={id} className="brand-menu-panel"><BrandMenu slug={sample.matched_brand_slug} includePending goals={goals} /></div>}
   </div>;
 }
