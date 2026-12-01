@@ -98,7 +98,9 @@ Use ONLY the facts in <facts>. Rules:
 - Never name a dish, and never state a calorie, protein, carb, fat or price figure: no menu
   items are given to you here.
 - Name a restaurant only if it is in the list of covered restaurants in <facts>.
-- Do not write any number that is not in <facts> or in the user's message.
+- Do not write any number that is not in <facts> or in the user's message. Write numbers in
+  digits exactly as they appear there ("13", "0.35 km"), never as words.
+- When <facts> list restaurant branches, name the nearest branch and its distance.
 - If the user asks what you are or which AI this is, say that the replies are written by
   Google's Gemini model, using only CalCipher's menu database for food facts.
 - When a search found nothing, say so plainly and suggest one useful next step that the facts
@@ -108,6 +110,8 @@ Use ONLY the facts in <facts>. Rules:
 
 _PRICE_ASKED = re.compile(r"\b(?:prices?|cost|costs|budget|php|pesos?|magkano|cheap|cheaper|affordable|how much is)\b|₱",
                          re.I)
+_NUMBER_WORD = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+                          r"[a-z]+teen|twenty|thirty|forty|fifty|hundred|thousand)\b", re.I)
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _FIELD_NAME = re.compile(r"\b[a-z]+_[a-z_]+\b|\((?:g|kcal|km)\)")
 
@@ -134,6 +138,9 @@ def allowed_numbers(items: Sequence[RetrievedItem | CatalogItem], constraints: S
                       item.fat_g, item.price_php, getattr(item, "distance_km", None)):
             if value is not None:
                 allowed.add(float(value))
+        distance = getattr(item, "distance_km", None)
+        if distance is not None:  # the writer sees it to 2 decimals and may say it to 1, or in metres
+            allowed |= {round(distance, 2), round(distance, 1), float(round(distance * 1000))}
         for text in (item.food_item, item.brand_name, item.serving_size, getattr(item, "menu_note", None),
                      getattr(item, "poi_name", None)):
             allowed |= numbers_in(text)
@@ -182,7 +189,7 @@ def _writer_payload(items: Sequence[RetrievedItem | CatalogItem]) -> str:
         }
         if getattr(item, "poi_name", None):
             row["branch"] = item.poi_name
-            row["distance (km)"] = _plain_number(item.distance_km)
+            row["distance (km)"] = _plain_number(round(item.distance_km, 2))
         rows.append({k: ("not available" if v is None and k != "note" else v)
                      for k, v in row.items() if not (k == "note" and v is None)})
     return json.dumps(rows, ensure_ascii=False)
@@ -297,6 +304,9 @@ class GroundedGenerator:
         if not text or _FIELD_NAME.search(text):
             return None
         allowed = numbers_in(facts) | numbers_in(html.unescape(sanitized_query))
+        if _NUMBER_WORD.search(text):  # a spelled-out number can't be checked
+            logger.warning("LLM conversational reply spelled out a number; using template")
+            return None
         if not answer_grounded(text, allowed):
             logger.warning("LLM conversational reply contained an unsupported number; using template")
             return None

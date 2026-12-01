@@ -141,6 +141,14 @@ async def test_llm_fills_gaps_and_regex_numbers_win(matcher):
     assert c.semantic_query == "fried chicken"
 
 
+async def test_llm_food_words_the_user_never_wrote_are_dropped(matcher):
+    llm = FakeLLM({"target_brand": "KFC", "semantic_query": "fried chicken", "max_distance_km": None})
+    parsed = await QueryParser(llm).parse("is kfc near me", matcher)
+    assert "chicken" not in parsed.constraints.semantic_query and "fried" not in parsed.constraints.semantic_query
+    plural = FakeLLM({"semantic_query": "burger", "max_distance_km": None})
+    assert (await QueryParser(plural).parse("cheap burgers please", matcher)).constraints.semantic_query == "burger"
+
+
 async def test_llm_hallucinated_brand_is_dropped(matcher):
     llm = FakeLLM({"target_brand": "Totally Fake Burgers", "semantic_query": "burger"})
     parsed = await QueryParser(llm).parse("a burger", matcher)

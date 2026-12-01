@@ -25,6 +25,7 @@ from app.schemas import (
     ChatResponse,
     DiscoveryTrace,
     InspectorTrace,
+    MAX_DISTANCE_KM,
     MealFilters,
     NutrientRanking,
     RelaxationInfo,
@@ -32,12 +33,14 @@ from app.schemas import (
     SearchConstraints,
 )
 from app.security import sanitize_user_text, unescape_for_parsing, validate_macro_physics
-from app.services.brand_matcher import BrandRegistry
+from app.services.brand_matcher import BrandRegistry, normalize_brand
 from app.services.embedder import Embedder, to_pgvector_literal
 from app.services.generator import GroundedGenerator
-from app.services.overpass_client import EARTH_RADIUS_KM, BranchDiscoveryService, DiscoveryResult, bounding_box
+from app.services.overpass_client import (
+    EARTH_RADIUS_KM, BranchDiscoveryService, DiscoveryResult, bounding_box, haversine_km,
+)
 from app.services.discovery_fallback import OsmFirstDiscovery
-from app.services.google_places import GooglePlacesDiscovery
+from app.services.google_places import GooglePlacesDiscovery, PlacesUnavailable
 from app.services.query_parser import QueryParser
 from app.services.food_matching import (
     catalog_exclusion, catalog_patterns, descriptor_terms, question_field, search_order, search_terms,
@@ -46,15 +49,19 @@ from app.services.food_matching import (
 from app.services.meal_answers import (
     NUTRIENT_LABELS, describe_limits, direct_answer, help_answer, menu_answer, snack_answer, unstored_answer,
 )
-from app.services.query_parser import mentions_location, unknown_place, unstored_nutrients
+from app.services.query_parser import mentions_location, place_question, unknown_place, unstored_nutrients
 
 TOP_K = 5
 MAP_PIN_LIMIT = 500
 RANKED_LIMIT = 10          # chat cards for "highest protein ..." style questions
 CHAT_MATCH_LIMIT = 200     # chat cards for plain food searches ("chicken"); Search shows every match
+NEARBY_BRAND_LOOKUPS = 5  # covered restaurants looked up by name for a general "near me" search
 SUGGESTION_CANDIDATES = 20  # rows the optional LLM may choose a suggestion from
 BRAND_NAME_SQL = text("SELECT MIN(brand_name) FROM nutrition_catalog WHERE brand_slug = :slug")
 DEFAULT_SEMANTIC_QUERY = "filling meal"
+BRAND_BRANCHES_SQL = text("SELECT poi_name, address_hint, latitude, longitude FROM osm_branch_cache "
+                          "WHERE matched_brand_slug = :slug AND latitude BETWEEN :min_lat AND :max_lat "
+                          "AND longitude BETWEEN :min_lng AND :max_lng")
 COVERED_BRANDS_SQL = text("SELECT DISTINCT brand_name FROM nutrition_catalog WHERE is_active ORDER BY brand_name")
 # Messages that build on the previous request rather than starting a new one.
 _FOLLOW_UP = re.compile(r"^(?:and\b|what about\b|how about\b|same\b|(?:(?:something|anything)\s+)?(?:lighter|heavier)\b)"
@@ -484,6 +491,20 @@ def _catalog_summary(page: CatalogPage, constraints: SearchConstraints, ranking:
     return " ".join(parts)
 
 
+def _nearby_summary(items: Sequence[RetrievedItem], constraints: SearchConstraints) -> str:
+    """Facts about a "near me" search for the answer writer."""
+    limits = describe_limits(constraints)
+    parts = [f"{len(items)} menu item{'s' if len(items) != 1 else ''} at restaurants within "
+             f"{constraints.max_distance_km:g} km of the user's map pin match the request"
+             + (f" with {', '.join(limits)}" if limits else "") + ". Each record names its branch and its "
+             "distance from the pin; mention the branch and distance for the dishes you name."]
+    ranking = effective_ranking(constraints)
+    if ranking:
+        parts.append(f"They are ranked by {NUTRIENT_LABELS[ranking.field]}, "
+                     f"{'highest' if ranking.direction == 'desc' else 'lowest'} first.")
+    return " ".join(parts)
+
+
 def relaxation_ladder(c: SearchConstraints) -> list[tuple[str, SearchConstraints]]:
     """Explicit calorie, protein, price and distance limits remain hard constraints.
 
@@ -617,7 +638,11 @@ class HybridRagService:
 
         # Chat searches every restaurant's menu, like Search. The pin is used only when asked
         # ("near me", "nearby", "within 2 km"), and even then only if some menu item matches.
-        if not (mentions_location(plain) or previous_used_pin):
+        # "Is KFC near me?" / "where is the nearest Jollibee": a question about branches, not dishes.
+        asks_place = bool(constraints.target_brand and place_question(plain)
+                          and not catalog_patterns(constraints.semantic_query, constraints.target_brand)[0]
+                          and not describe_limits(constraints) and ranking is None)
+        if not (mentions_location(plain) or previous_used_pin or asks_place):
             return await self._catalog_reply(session, sanitized, parsed, constraints, ranking, plain,
                                              request_id, timings, t0)
         probe = await rank_catalog(session, constraints, limit=1)
@@ -628,7 +653,7 @@ class HybridRagService:
 
         # Stage 1: discovery (Overpass or cache).
         brand_filter = {"brand": constraints.target_brand} if _takes_google_options(self.discovery) else {}
-        discoveries = [await self.discovery.ensure_branches(session, lat, lng, constraints.max_distance_km, **brand_filter)]
+        discoveries = [await self._discover(session, lat, lng, constraints.max_distance_km, constraints, brand_filter)]
         if discoveries[0].source == "live" and discoveries[0].places is None:
             await self.brands.refresh(session)
         else:
@@ -655,7 +680,7 @@ class HybridRagService:
             for note, relaxed in relaxation_ladder(constraints):
                 if relaxed.max_distance_km > constraints.max_distance_km and len(discoveries) == 1:
                     discoveries.append(
-                        await self.discovery.ensure_branches(session, lat, lng, relaxed.max_distance_km, **brand_filter)
+                        await self._discover(session, lat, lng, relaxed.max_distance_km, relaxed, brand_filter)
                     )
                 attempts += 1
                 relaxation.steps.append(note)
@@ -672,21 +697,37 @@ class HybridRagService:
             relaxation.final_constraints = final
         t = lap("retrieval", t)
 
-        # Stage 4b: grounded generation.
-        answer, generator_used = await self.generator.generate(
-            sanitized.text, result.items, final, relaxation.notice, original_constraints=constraints
-        )
-        if not result.items and not catalog.items and catalog_patterns(constraints.semantic_query, constraints.target_brand)[0]:
-            answer = f"No menu items matching “{constraints.semantic_query}” meet your filters in this area. Try another food or browse all brands."
-            if constraints.max_price_php is not None:
-                answer += " Prices are coming soon, so items without a price can't appear in budget searches yet."
-        if catalog.items:
-            answer = (
-                f"{len(catalog.items)} menu {'item matches' if len(catalog.items) == 1 else 'items match'} your search (pending review). Expand a restaurant to view meals."
+        # Stage 4b: grounded generation. Most nearby matches are pending review, so Gemini writes
+        # from those as well (with the same number check), and the template is the fallback.
+        answer_items = result.items or catalog.items
+        written = None
+        if answer_items and not asks_place:
+            written = await self.generator.write(
+                sanitized.text, answer_items, final, _nearby_summary(answer_items, final),
+                counts=[len(answer_items)])
+        if written is not None:
+            pending = any(not item.is_verified for item in answer_items)
+            answer = ((f"{relaxation.notice}\n\n" if relaxation.notice else "") + written
+                      + ("\nSource values are pending review." if pending else ""))
+            generator_used = "llm"
+        else:
+            answer, generator_used = await self.generator.generate(
+                sanitized.text, result.items, final, relaxation.notice, original_constraints=constraints
             )
-        snack_reply = snack_answer(result.items or catalog.items, constraints.semantic_query, constraints.max_calories)
-        if snack_reply:
-            answer = snack_reply
+            if not result.items and not catalog.items and catalog_patterns(constraints.semantic_query, constraints.target_brand)[0]:
+                answer = f"No menu items matching “{constraints.semantic_query}” meet your filters in this area. Try another food or browse all brands."
+                if constraints.max_price_php is not None:
+                    answer += " Prices are coming soon, so items without a price can't appear in budget searches yet."
+            if catalog.items and not result.items:
+                answer = (
+                    f"{len(catalog.items)} menu {'item matches' if len(catalog.items) == 1 else 'items match'} your search (pending review). Expand a restaurant to view meals."
+                )
+            snack_reply = snack_answer(answer_items, constraints.semantic_query, constraints.max_calories)
+            if snack_reply:
+                answer = snack_reply
+        if asks_place:
+            answer, generator_used = await self._place_answer(session, sanitized, lat, lng, constraints,
+                                                              discoveries, brand_filter)
         lap("generation", t)
         timings["total"] = round((time.perf_counter() - t0) * 1000, 2)
 
@@ -735,6 +776,89 @@ class HybridRagService:
         if not _DISTANCE_WORDS.search(plain):
             updates["max_distance_km"] = previous.max_distance_km
         return constraints.model_copy(update={**updates, "semantic_query": " ".join(semantic.split())[:500]})
+
+    async def _discover(self, session: AsyncSession, lat: float, lng: float, radius_km: float,
+                        constraints: SearchConstraints, brand_filter: dict) -> DiscoveryResult:
+        """Branches around the pin for a "near me" search.
+
+        Google's nearby search returns at most 20 places, nearest first, so in a busy area the list
+        can be all restaurants CalCipher doesn't cover. When the user names no restaurant, the
+        covered restaurants whose menus match the request are also looked up by name (a few at
+        most, each cached), and their branches are added."""
+        result = await self.discovery.ensure_branches(session, lat, lng, radius_km, **brand_filter)
+        if constraints.target_brand or not brand_filter or result.places is None:
+            return result
+        found = {p["matched_brand_slug"] for p in result.places if p.get("matched_brand_slug")}
+        page = await rank_catalog(session, constraints, limit=CHAT_MATCH_LIMIT)
+        counts: dict[str, int] = {}
+        for item in page.items:  # ranked order when ranking, so the best-matching brands come first
+            slug = normalize_brand(item.brand_name)
+            counts[slug] = counts.get(slug, 0) + 1
+        order = list(counts) if effective_ranking(constraints) else sorted(counts, key=lambda s: -counts[s])
+        places = {p["place_id"]: p for p in result.places}
+        for slug in [s for s in order if s not in found][:NEARBY_BRAND_LOOKUPS]:
+            try:
+                lookup = await self.discovery.ensure_branches(session, lat, lng, radius_km, brand=slug)
+            except PlacesUnavailable as exc:
+                result.error = f"brand lookup stopped: {exc}"[:300]
+                break
+            for place in lookup.places or []:
+                if place.get("matched_brand_slug") == slug:
+                    places.setdefault(place["place_id"], place)
+        result.places = list(places.values())
+        result.fetched_count = len(result.places)
+        result.matched_count = sum(bool(p.get("matched_brand_slug")) for p in result.places)
+        return result
+
+    async def _nearest_branches(self, session: AsyncSession, lat: float, lng: float, brand: str,
+                                radius_km: float, places: list[dict] | None) -> list[dict]:
+        """The brand's discovered branches within the radius, nearest first."""
+        if places is not None:
+            rows = [p for p in places if p.get("matched_brand_slug") == brand]
+        else:
+            min_lat, max_lat, min_lng, max_lng = bounding_box(lat, lng, radius_km)
+            rows = (await session.execute(BRAND_BRANCHES_SQL, {
+                "slug": brand, "min_lat": min_lat, "max_lat": max_lat, "min_lng": min_lng, "max_lng": max_lng,
+            })).mappings().all()
+        found = []
+        for row in rows:
+            distance = haversine_km(lat, lng, row["latitude"], row["longitude"])
+            if distance <= radius_km:
+                found.append({"poi_name": row["poi_name"], "address_hint": row.get("address_hint"),
+                              "distance_km": distance})
+        return sorted(found, key=lambda b: b["distance_km"])
+
+    async def _place_answer(self, session: AsyncSession, sanitized, lat: float, lng: float,
+                            constraints: SearchConstraints, discoveries: list, brand_filter: dict):
+        """Answer "is KFC near me?" with the nearest branches the map knows about."""
+        brand = constraints.target_brand
+        name = (await session.execute(BRAND_NAME_SQL, {"slug": brand})).scalar() or brand
+        radius = constraints.max_distance_km
+        branches = await self._nearest_branches(session, lat, lng, brand, radius, discoveries[-1].places)
+        if not branches and radius < MAX_DISTANCE_KM:
+            discoveries.append(await self.discovery.ensure_branches(session, lat, lng, MAX_DISTANCE_KM, **brand_filter))
+            radius = MAX_DISTANCE_KM
+            branches = await self._nearest_branches(session, lat, lng, brand, radius, discoveries[-1].places)
+        if branches:
+            nearest = branches[0]
+
+            def where(b):
+                return b["poi_name"] + (f" ({b['address_hint']})" if b["address_hint"] else "")
+            count = f"{len(branches)} {name} branch{'es' if len(branches) != 1 else ''}"
+            facts = (f"The user asked whether {name} is near their map pin. CalCipher's map found {count} within "
+                     f"{radius:g} km of the pin. Nearest first: "
+                     + "; ".join(f"{where(b)}, {b['distance_km']:.2f} km away" for b in branches[:3])
+                     + f". The app shows {name}'s menu below the reply.")
+            template = (f"Yes. The nearest {name} is {where(nearest)}, about {nearest['distance_km']:.2f} km from "
+                        f"your pin. The map shows {count} within {radius:g} km, and the menu is below.")
+        else:
+            facts = (f"The user asked whether {name} is near their map pin. CalCipher's map found no {name} branch "
+                     f"within {radius:g} km of the pin. Suggest moving the pin with Change area, or another "
+                     "covered restaurant.")
+            template = (f"I couldn't find a {name} within {radius:g} km of your pin. Try moving the pin with "
+                        "Change area, or ask about another restaurant.")
+        said = await self._say(session, sanitized, facts)
+        return (said, "llm") if said else (template, "template")
 
     async def _anywhere(self, session: AsyncSession, semantic: str) -> int:
         """How many menu items at any restaurant, with no limits, match these food words."""

@@ -3,7 +3,9 @@ import pytest
 
 from app.schemas import ChatContext
 from app.services.generator import CONVERSE_SYSTEM_PROMPT, GroundedGenerator
-from tests.conftest import UPM_LAT, UPM_LNG
+from app.services.google_places import GooglePlacesDiscovery
+from app.services.overpass_client import BranchDiscoveryService, DiscoveryResult
+from tests.conftest import UPM_LAT, UPM_LNG, add_branch
 from tests.test_chat_ranking import _menu
 
 
@@ -99,3 +101,100 @@ async def test_dish_missing_at_one_restaurant_mentions_matches_elsewhere(db_sess
     reply = await ask(service, db_session, "spaghetti at mang inasal")
     assert reply.answer == "Mang Inasal doesn't list spaghetti, but Jollibee does."
     assert "Without the restaurant and limits, 1 menu item at covered restaurants match “spaghetti”" in llm.prompts[0][1]
+
+
+async def _near_world(session):
+    service = await _menu(session)
+    service.discovery.ensure_branches = BranchDiscoveryService(None, None, enabled=False).ensure_branches
+    await add_branch(session, osm_id=771001, poi_name="KFC Taft", lat=UPM_LAT + 0.002, lng=UPM_LNG, slug="kfc")
+    await add_branch(session, osm_id=771002, poi_name="KFC Vito Cruz", lat=UPM_LAT + 0.01, lng=UPM_LNG, slug="kfc")
+    return service
+
+
+@pytest.mark.db
+async def test_is_a_restaurant_near_me_names_the_nearest_branch(db_session):
+    service = await _near_world(db_session)
+    reply = await ask(service, db_session, "is kfc near me")
+    assert reply.answer.startswith("Yes. The nearest KFC is KFC Taft, about 0.22 km from your pin.")
+    assert "2 KFC branches within 3 km" in reply.answer and reply.context.near
+    nearest = await ask(service, db_session, "where is the nearest jollibee")  # no Jollibee on the map
+    assert nearest.answer.startswith("I couldn't find a Jollibee within 10 km of your pin.")
+
+
+@pytest.mark.db
+async def test_place_answer_is_worded_by_gemini_from_the_branch_facts(db_session):
+    service = await _near_world(db_session)
+    llm = _ChattyLLM("Yes, KFC Taft is just 0.22 km from your pin, and KFC Vito Cruz is 1.11 km away.")
+    service.generator = GroundedGenerator(llm)
+    reply = await ask(service, db_session, "is kfc near me")
+    assert reply.answer.startswith("Yes, KFC Taft is just 0.22 km") and reply.inspector.generator_used == "llm"
+    assert "KFC Taft, 0.22 km away; KFC Vito Cruz, 1.11 km away" in llm.prompts[0][1]
+
+
+class _NearbyWriter(_ChattyLLM):
+    async def generate_text(self, system, prompt):
+        self.prompts.append((system, prompt))
+        assert "<retrieved_records>" in prompt and "KFC Taft" in prompt
+        return self.reply
+
+
+@pytest.mark.db
+async def test_nearby_pending_matches_are_written_by_gemini(db_session):
+    service = await _near_world(db_session)
+    llm = _NearbyWriter("The Zinger Chicken Sandwich at KFC Taft, 0.22 km away, has 32 g of protein and 520 calories.")
+    service.generator = GroundedGenerator(llm)
+    reply = await ask(service, db_session, "give me a high protein food item near me")
+    assert reply.answer.startswith("The Zinger Chicken Sandwich at KFC Taft, 0.22 km away")
+    assert reply.answer.endswith("Source values are pending review.") and reply.inspector.generator_used == "llm"
+    assert "ranked by protein, highest first" in llm.prompts[0][1]
+
+
+@pytest.mark.db
+async def test_spelled_out_numbers_send_a_place_answer_back_to_the_template(db_session):
+    service = await _near_world(db_session)
+    service.generator = GroundedGenerator(_ChattyLLM("Yes, there are two KFC branches within three km of your pin."))
+    reply = await ask(service, db_session, "is kfc near me")
+    assert reply.answer.startswith("Yes. The nearest KFC is KFC Taft") and reply.inspector.generator_used == "template"
+
+
+def _place(place_id, name, slug, dlat):
+    return {"place_id": place_id, "attributions": [], "osm_type": None, "osm_id": None, "poi_name": name,
+            "matched_brand_slug": slug, "amenity_type": "fast_food_restaurant", "latitude": UPM_LAT + dlat,
+            "longitude": UPM_LNG, "address_hint": f"{name}, Manila"}
+
+
+class _FakeGoogle(GooglePlacesDiscovery):
+    """Google's nearby list holds only the given places; brand searches find that brand's branches."""
+
+    def __init__(self, nearby, branches):
+        self.nearby, self.branches, self.calls = nearby, branches, []
+
+    async def ensure_branches(self, session, lat, lng, radius_km, *, brand=None, **_):
+        self.calls.append(brand)
+        places = self.branches.get(brand, []) if brand else self.nearby
+        return DiscoveryResult("live", False, round(radius_km * 1000), len(places), places=list(places))
+
+
+@pytest.mark.db
+async def test_general_near_me_search_also_looks_up_covered_restaurants_by_name(db_session):
+    service = await _menu(db_session)
+    service.discovery = _FakeGoogle(
+        nearby=[_place("p1", "Kanto Grill", None, 0.001), _place("p2", "Mang Inasal Taft", "mang inasal", 0.004)],
+        branches={"kfc": [_place("k1", "KFC Taft", "kfc", 0.002), _place("x", "Kanto Grill", None, 0.001)]})
+    reply = await ask(service, db_session, "give me a high protein food item near me")
+    # Mang Inasal was already in Google's nearby list, so only the other matching brands are looked up.
+    assert service.discovery.calls[0] is None and "mang inasal" not in service.discovery.calls[1:]
+    assert set(service.discovery.calls[1:]) == {"jollibee", "kfc", "mcdonalds"}
+    names = [(i.food_item, i.poi_name) for i in reply.catalog_matches]
+    assert names[0] == ("Chicken Inasal Pecho", "Mang Inasal Taft")
+    assert ("Zinger Chicken Sandwich", "KFC Taft") in names
+    assert reply.inspector.discovery[0].matched_count == 2
+
+
+@pytest.mark.db
+async def test_a_named_restaurant_near_me_needs_no_extra_lookups(db_session):
+    service = await _menu(db_session)
+    service.discovery = _FakeGoogle(nearby=[], branches={"kfc": [_place("k1", "KFC Taft", "kfc", 0.002)]})
+    reply = await ask(service, db_session, "kfc chicken near me")
+    assert service.discovery.calls == ["kfc"]
+    assert {i.poi_name for i in reply.catalog_matches} == {"KFC Taft"}
