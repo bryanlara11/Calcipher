@@ -1,0 +1,502 @@
+[
+ {
+  "id": "Q01",
+  "category": "food with calorie limit",
+  "question": "chicken under 500 kcal",
+  "answer": "Chicken ala Bone from Andok's has 239 calories per 1pc. Chicken ala Bone Meal from Andok's contains 496 calories per 1 serving. Chicken BBQ from Andok's provides 465 calories per 1pc. Litson Manok from Andok's has 366 calories per Quarter. Chicken Burrito from Army Navy has 388 calories per 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Chicken ala Bone from Andok's (1pc). 239 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Chicken ala Bone Meal from Andok's (1 serving). 496 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "Chicken BBQ from Andok's (1pc). 465 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Litson Manok from Andok's (Quarter). 366 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Chicken Burrito from Army Navy (1 serving). 388 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicken Quesadilla from Army Navy (1 serving). 390 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Soft Tacos (Chicken, 3 pcs) from Army Navy (serving size unavailable). 259 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Starving Sailor from Army Navy (Chicken). 483 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicken Nuggets (4 pieces) from Burger King (serving size unavailable). 210 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicken Nuggets (6 pieces) from Burger King (serving size unavailable). 315 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 42,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 2.44
+ },
+ {
+  "id": "Q02",
+  "category": "food with calorie limit",
+  "question": "rice meals under 700 calories",
+  "answer": "You can choose Adobo Rice from Andok's with 665 calories for 1 serving. Another option is the Barbecue Meal from Andok's with 514 calories for Kasim. You may also like the Barbecue Meal from Andok's with 684 calories for Liempo. Consider trying Beef Tapa from Andok's with 646 calories for 1 serving. Finally, Bistsix Rice from Andok's has 505 calories for 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Adobo Rice from Andok's (1 serving). 665 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Barbecue Meal from Andok's (Kasim). 514 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "Barbecue Meal from Andok's (Liempo). 684 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "Beef Tapa from Andok's (1 serving). 646 kcal. Not listed in the source: protein, carbs, fat. Note: With Coffee or Hot Choco, with rice and egg. No checked price.",
+   "Bistsix Rice from Andok's (1 serving). 505 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Chicken ala Bone Meal from Andok's (1 serving). 496 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "Chopsuey Rice from Andok's (1 serving). 507 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Daing na Bangus from Andok's (1 serving). 664 kcal. Not listed in the source: protein, carbs, fat. Note: with Coffee or Hot Choco, with rice and egg. No checked price.",
+   "Fried Chicken Meal from Andok's (1 serving). 694 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "Pork Sarciado Rice from Andok's (1 serving). 649 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price."
+  ],
+  "match_count": 68,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.77
+ },
+ {
+  "id": "Q03",
+  "category": "food with calorie limit",
+  "question": "burger under 600 kcal",
+  "answer": "You can choose the Dokito Burger (Original) from Andok's with 552 calories per 1 pc or the Dokito Burger (Spicy) from Andok's with 514 calories per 1 pc. Another option is the Classic Burger from Army Navy with 511 calories per 1 serving. You might also like the Plant Based Classic Burger from Army Navy with 561 calories per 1 serving or the Bacon Burger from Ate Rica's Bacsilog with 400 calories per 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Dokito Burger (Original) from Andok's (1 pc). 552 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Dokito Burger (Spicy) from Andok's (1 pc). 514 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Classic Burger from Army Navy (1 serving). 511 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Plant Based Classic Burger from Army Navy (1 serving). 561 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Bacon Burger from Ate Rica's Bacsilog (1 serving). 400 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Regular Classic Burger from Ate Rica's Bacsilog (1 serving). 300 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Cheeseburger Jr. Meal from Burger King (1 serving). 576 kcal. Not listed in the source: protein, carbs, fat. Note: With Fries and Drink. No checked price.",
+   "2pc Burger Steak Meal from Jollibee (1 serving). 557 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "Bacon Cheesy Yumburger Meal from Jollibee (1 serving). 585 kcal. Not listed in the source: protein, carbs, fat. Note: With Fries and Drink. No checked price.",
+   "Burger Steak (1 piece, with rice and drink) from Jollibee (serving size unavailable). 423 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 34,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 2.0
+ },
+ {
+  "id": "Q04",
+  "category": "food with calorie limit",
+  "question": "coffee under 200 calories",
+  "answer": "You can choose City Cafe French Vanilla Cappuccino (Large, 16 oz) from 7-Eleven with 123 calories, City Cafe Mochaccino (Large, 16 oz) from 7-Eleven with 122 calories, or City Cafe Spanish Latte (Large, 16 oz) from 7-Eleven with 118 calories. Another option is Americano from Angkan with 0 calories and a serving size of Tall. You can also try Hinayo Cold Brew from Angkan with 0 calories and a serving size of 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "City Cafe French Vanilla Cappuccino (Large, 16 oz) from 7-Eleven (serving size unavailable). 123 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "City Cafe Mochaccino (Large, 16 oz) from 7-Eleven (serving size unavailable). 122 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "City Cafe Spanish Latte (Large, 16 oz) from 7-Eleven (serving size unavailable). 118 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Americano from Angkan (Tall). 0 kcal. Not listed in the source: protein, carbs, fat. Note: Angkan Blend (Bold & Strong) or Single Origin (Featured). No checked price.",
+   "Hinayo Cold Brew from Angkan (1 serving). 0 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Hot Cafe Latte from Angkan (Short). 156 kcal. Not listed in the source: protein, carbs, fat. Note: Hot, Angkan Blend (Bold & Strong) or Single Origin (Featured). No checked price.",
+   "Hot Cafe Latte from Angkan (Tall). 189 kcal. Not listed in the source: protein, carbs, fat. Note: Hot, Angkan Blend (Bold & Strong) or Single Origin (Featured). No checked price.",
+   "Iced Cafe Latte from Angkan (Short). 153 kcal. Not listed in the source: protein, carbs, fat. Note: Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured). No checked price.",
+   "Iced Cafe Latte from Angkan (Tall). 171 kcal. Not listed in the source: protein, carbs, fat. Note: Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured). No checked price.",
+   "Iced Seasalt Yema Latte from Angkan (Short). 197 kcal. Not listed in the source: protein, carbs, fat. Note: Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured). No checked price."
+  ],
+  "match_count": 41,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.87
+ },
+ {
+  "id": "Q05",
+  "category": "food with calorie limit",
+  "question": "spaghetti below 600 kcal",
+  "answer": "You can choose Spaghetti from Andok's with 335 calories per 1 serving. Another option is Super Cheesy Spaghetti Supreme (with drink) from Greenwich with 401 calories. You might also like Jolly Spaghetti Meal from Jollibee with 549 calories per 1 serving. Mix and Match Jolly Spaghetti (main only) from Jollibee has 292 calories. Finally, Pepper Cream Chicken Fillet with Jolly Spaghetti Meal from Jollibee contains 596 calories per 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Spaghetti from Andok's (1 serving). 335 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Super Cheesy Spaghetti Supreme (with drink) from Greenwich (serving size unavailable). 401 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Jolly Spaghetti Meal from Jollibee (1 serving). 549 kcal. Not listed in the source: protein, carbs, fat. Note: With Fries and Drink. No checked price.",
+   "Mix and Match Jolly Spaghetti (main only) from Jollibee (serving size unavailable). 292 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Pepper Cream Chicken Fillet with Jolly Spaghetti Meal from Jollibee (1 serving). 596 kcal. Not listed in the source: protein, carbs, fat. Note: With Drink. No checked price.",
+   "Spaghetti from KFC (1 of 3 servings). 306 kcal; protein 7 g; carbs 54 g; fat 7 g. No checked price.",
+   "Spaghetti (Everyday Value) from KFC (1 serving). 306 kcal; protein 7 g; carbs 54 g; fat 7 g. No checked price.",
+   "McSpaghetti from McDonald's (1 serving). 373 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "McSpaghetti Happy Meal from McDonald's (1 serving). 373 kcal. Not listed in the source: protein, carbs, fat. Note: With Fries and Drink. No checked price.",
+   "McSpaghetti Meal (Small) from McDonald's (1 serving). 600 kcal. Not listed in the source: protein, carbs, fat. Note: With Small Fries and Drink. No checked price."
+  ],
+  "match_count": 10,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 2.25
+ },
+ {
+  "id": "Q06",
+  "category": "food with calorie limit",
+  "question": "fries under 400 calories",
+  "answer": "Curly Fries from Army Navy has 323 calories for 1 serving. Freedom Fries from Army Navy has 287 calories. Fish & Fries from BonChon has 374 calories for 1 serving. Large Flavored Krispy Fries from BonChon has 231 calories for 1 serving. Regular Flavored Krispy Fries from BonChon has 177 calories for 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Curly Fries from Army Navy (1 serving). 323 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Freedom Fries from Army Navy (serving size unavailable). 287 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Fish & Fries from BonChon (1 serving). 374 kcal. Not listed in the source: protein, carbs, fat. Note: With drink. No checked price.",
+   "Large Flavored Krispy Fries from BonChon (1 serving). 231 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Regular Flavored Krispy Fries from BonChon (1 serving). 177 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Large Thick-Cut Fries / Hashbites from Burger King (1 serving). 356 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Medium Thick-Cut Fries / Hashbites from Burger King (1 serving). 297 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Jolly Crispy Fries from Jollibee (1 serving). 182 kcal. Not listed in the source: protein, carbs, fat. Note: Mix & Match side. No checked price.",
+   "Fully Loaded Bucket of Crispy Fries from KFC (1 of 4 servings). 172 kcal; protein 4 g; carbs 28 g; fat 6 g. No checked price.",
+   "Large Crispy Fries from KFC (1 serving). 153 kcal; protein 4 g; carbs 25 g; fat 6 g. No checked price."
+  ],
+  "match_count": 22,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.83
+ },
+ {
+  "id": "Q07",
+  "category": "ranking",
+  "question": "highest protein item at KFC",
+  "answer": "The Zinger Burger Fully Loaded Box at KFC has 1322 calories, 48.0 g of protein, 125.0 g of carbs, and 70.0 g of fat per 1 serving. The Bucket of 6 + Spag Platter at KFC has 866 calories, 46.0 g of protein, 86.0 g of carbs, and 38.0 g of fat per 1 of 3 servings. The 2-pc Fully Loaded Box at KFC has 869 calories, 44.0 g of protein, 92.0 g of carbs, and 36.0 g of fat per 1 serving. The Bucket of 10 + 2 Fixin Super Platter at KFC has 794 calories, 44.0 g of protein, 64.0 g of carbs, and 40.0 g of fat per 1 of 5 servings. The 2-pc Chicken & Rice at KFC has 733 calories, 42.0 g of protein, 73.0 g of carbs, and 31.0 g of fat per 1 serving.\n10 matching items don’t list protein, so they aren’t ranked. Source values are pending review.",
+  "contexts": [
+   "Zinger Burger Fully Loaded Box from KFC (1 serving). 1322 kcal; protein 48 g; carbs 125 g; fat 70 g. No checked price.",
+   "Bucket of 6 + Spag Platter from KFC (1 of 3 servings). 866 kcal; protein 46 g; carbs 86 g; fat 38 g. No checked price.",
+   "2-pc Fully Loaded Box from KFC (1 serving). 869 kcal; protein 44 g; carbs 92 g; fat 36 g. No checked price.",
+   "Bucket of 10 + 2 Fixin Super Platter from KFC (1 of 5 servings). 794 kcal; protein 44 g; carbs 64 g; fat 40 g. No checked price.",
+   "2-pc Chicken & Rice from KFC (1 serving). 733 kcal; protein 42 g; carbs 73 g; fat 31 g. No checked price.",
+   "Bucket of 15 from KFC (1 of 7 servings). 589 kcal; protein 42 g; carbs 33 g; fat 32 g. No checked price.",
+   "Bucket of 8 + Fixin Super Platter from KFC (1 of 4 servings). 711 kcal; protein 42 g; carbs 53 g; fat 37 g. No checked price.",
+   "Zinger Steak Fully Loaded Box from KFC (1 serving). 1036 kcal; protein 42 g; carbs 95 g; fat 54 g. No checked price.",
+   "Bucket of 10 from KFC (1 of 5 servings). 549 kcal; protein 39 g; carbs 31 g; fat 30 g. No checked price.",
+   "Bucket of 20 from KFC (1 of 10 servings). 555 kcal; protein 39 g; carbs 32 g; fat 31 g. No checked price."
+  ],
+  "match_count": 94,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.98
+ },
+ {
+  "id": "Q08",
+  "category": "ranking",
+  "question": "lowest calorie item at Jollibee",
+  "answer": "The lowest calorie item at Jollibee is Hot Fresh Brew with 0 calories per 1 serving. Lettuce & Tomato from Jollibee has 5 calories per 1 serving. Hot Chocolate from Jollibee has 90 calories per 1 serving. Regular Iced Latte from Jollibee has 100 calories per 1 serving. Regular Iced Mocha from Jollibee has 131 calories per 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Hot Fresh Brew from Jollibee (1 serving). 0 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Lettuce & Tomato from Jollibee (1 serving). 5 kcal. Not listed in the source: protein, carbs, fat. Note: Crunchy Chicken Sandwich add-on. No checked price.",
+   "Hot Chocolate from Jollibee (1 serving). 90 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Regular Iced Latte from Jollibee (1 serving). 100 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Regular Iced Mocha from Jollibee (1 serving). 131 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Large Iced Latte from Jollibee (1 serving). 138 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Large Iced Mocha from Jollibee (1 serving). 179 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Jolly Crispy Fries from Jollibee (1 serving). 182 kcal. Not listed in the source: protein, carbs, fat. Note: Mix & Match side. No checked price.",
+   "Soda Float from Jollibee (1 serving). 186 kcal. Not listed in the source: protein, carbs, fat. Note: Mix & Match side. No checked price.",
+   "Mocha Float from Jollibee (1 serving). 195 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 69,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.88
+ },
+ {
+  "id": "Q09",
+  "category": "ranking",
+  "question": "most protein under 600 calories",
+  "answer": "You can try the Bucket of 15 from KFC, which has 589 calories, 42.0g protein, 33.0g carbs, and 32.0g fat per 1 of 7 servings. Another option is the Bucket of 10 from KFC, containing 549 calories, 39.0g protein, 31.0g carbs, and 30.0g fat per 1 of 5 servings. You might also like the Bucket of 20 from KFC, offering 555 calories, 39.0g protein, 32.0g carbs, and 31.0g fat per 1 of 10 servings. The Bucket of 6 from KFC provides 559 calories, 39.0g protein, 32.0g carbs, and 31.0g fat per 1 of 3 servings. Finally, the Bucket of 8 from KFC has 558 calories, 39.0g protein, 32.0g carbs, and 31.0g fat per 1 of 4 servings.\n450 matching items don’t list protein, so they aren’t ranked. Source values are pending review.",
+  "contexts": [
+   "Bucket of 15 from KFC (1 of 7 servings). 589 kcal; protein 42 g; carbs 33 g; fat 32 g. No checked price.",
+   "Bucket of 10 from KFC (1 of 5 servings). 549 kcal; protein 39 g; carbs 31 g; fat 30 g. No checked price.",
+   "Bucket of 20 from KFC (1 of 10 servings). 555 kcal; protein 39 g; carbs 32 g; fat 31 g. No checked price.",
+   "Bucket of 6 from KFC (1 of 3 servings). 559 kcal; protein 39 g; carbs 32 g; fat 31 g. No checked price.",
+   "Bucket of 8 from KFC (1 of 4 servings). 558 kcal; protein 39 g; carbs 32 g; fat 31 g. No checked price.",
+   "Mais ala Sibyla from Crisostomo (serving size unavailable). 472 kcal; protein 36 g; carbs 41 g; fat 18 g. No checked price.",
+   "Kinilaw ni Custodio from Crisostomo (serving size unavailable). 306 kcal; protein 35 g; carbs 7 g; fat 16 g. No checked price.",
+   "Crazy Sisa from Crisostomo (serving size unavailable). 190 kcal; protein 26 g; carbs 15 g; fat 3 g. No checked price.",
+   "2pc Tenders with Rice Ala Carte from KFC (1 serving). 481 kcal; protein 25 g; carbs 67 g; fat 12 g. No checked price.",
+   "Protacio's Pride from Crisostomo (serving size unavailable). 391 kcal; protein 24 g; carbs 9 g; fat 29 g. No checked price."
+  ],
+  "match_count": 84,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 2.1
+ },
+ {
+  "id": "Q10",
+  "category": "ranking",
+  "question": "low fat chicken",
+  "answer": "Chicken Chops from KFC has 272 calories and 1.0 g of fat per 1 serving. Chicken Butter Rice from KFC has 513 calories and 3.0 g of fat per 1 serving. Chicken Burger from KFC has 215 calories and 9.0 g of fat per 1 serving. a.m. Chicken Cheesedog Bowl from KFC has 644 calories and 10.0 g of fat per 1 serving. Chicken Cheeseburger from KFC has 253 calories and 12.0 g of fat per 1 serving.\n136 matching items don’t list fat, so they aren’t ranked. Source values are pending review.",
+  "contexts": [
+   "Chicken Chops from KFC (1 serving). 272 kcal; protein 4 g; carbs 61 g; fat 1 g. No checked price.",
+   "Chicken Butter Rice from KFC (1 serving). 513 kcal; protein 10 g; carbs 110 g; fat 3 g. No checked price.",
+   "Chicken Burger from KFC (1 serving). 215 kcal; protein 5 g; carbs 28 g; fat 9 g. No checked price.",
+   "a.m. Chicken Cheesedog Bowl from KFC (1 serving). 644 kcal; protein 18 g; carbs 119 g; fat 10 g. No checked price.",
+   "Chicken Cheeseburger from KFC (1 serving). 253 kcal; protein 7 g; carbs 29 g; fat 12 g. No checked price.",
+   "1pc Chicken from KFC (1 serving). 257 kcal; protein 19 g; carbs 14 g; fat 14 g. No checked price.",
+   "1-pc Chicken (no rice) from KFC (1 serving). 296 kcal; protein 20 g; carbs 18 g; fat 16 g. No checked price.",
+   "1-pc Chicken & Rice from KFC (1 serving). 476 kcal; protein 23 g; carbs 59 g; fat 17 g. No checked price.",
+   "1-pc Fully Loaded Box with Chicken Chops from KFC (1 serving). 581 kcal; protein 24 g; carbs 83 g; fat 17 g. No checked price.",
+   "1-pc Chicken & Soup from KFC (1 serving). 528 kcal; protein 23 g; carbs 68 g; fat 18 g. No checked price."
+  ],
+  "match_count": 13,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.8
+ },
+ {
+  "id": "Q11",
+  "category": "ranking",
+  "question": "highest calorie item at Andok's",
+  "answer": "The Litson Manok at Andok's has 1690 calories for an Original Jumbo serving. The Liempo at Andok's contains 1664 calories for a Whole serving. The Litson Baka at Andok's provides 1426 calories for a Whole serving. The Litson Kawali at Andok's has 1383 calories for a Whole serving. The Pork Sinigang at Andok's contains 1374 calories for a Whole serving.\nSource values are pending review.",
+  "contexts": [
+   "Litson Manok from Andok's (Original Jumbo). 1690 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Liempo from Andok's (Whole). 1664 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Litson Baka from Andok's (Whole). 1426 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Litson Kawali from Andok's (Whole). 1383 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Pork Sinigang from Andok's (Whole). 1374 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Litson kawali Royale from Andok's (Whole). 1349 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Bicol Express from Andok's (Double). 992 kcal. Not listed in the source: protein, carbs, fat. Note: Ala carte serving. No checked price.",
+   "Langgonisa from Andok's (1 serving). 974 kcal. Not listed in the source: protein, carbs, fat. Note: With Coffee or Hot Choco, with rice and egg. No checked price.",
+   "Pork Tocino from Andok's (1 serving). 897 kcal. Not listed in the source: protein, carbs, fat. Note: With Coffee or Hot Choco, with rice and egg. No checked price.",
+   "Lucban Langgonisa from Andok's (1 serving). 881 kcal. Not listed in the source: protein, carbs, fat. Note: With Coffee or Hot Choco, with rice and egg. No checked price."
+  ],
+  "match_count": 47,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.7
+ },
+ {
+  "id": "Q12",
+  "category": "ranking",
+  "question": "lowest calorie breakfast at McDonald's",
+  "answer": "No menu names mention “breakfast”, so these results match your other words.\nMedium Coke Zero from McDonald's has 0 calories for 1 serving. Americano from McDonald's has 2 calories for 1 serving. Iced Americano from McDonald's has 2 calories for 1 serving. McCafé Iced Coffee Black from McDonald's has 2 calories for 1 serving. Regular Premium Roast Coffee from McDonald's has 2.4 calories for 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Medium Coke Zero from McDonald's (1 serving). 0 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Americano from McDonald's (1 serving). 2 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Iced Americano from McDonald's (1 serving). 2 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "McCafé Iced Coffee Black from McDonald's (1 serving). 2 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Regular Premium Roast Coffee from McDonald's (1 serving). 2.4 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "McCafé Premium Roast Coffee from McDonald's (1 serving). 3 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "McCafé Iced Coffee Original from McDonald's (1 serving). 78 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Medium Apple Juice from McDonald's (1 serving). 81 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "McCafé Iced Coffee Original with Vanilla from McDonald's (1 serving). 89 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Medium McCafé Flavored Iced Coffee from McDonald's (1 serving). 89 kcal. Not listed in the source: protein, carbs, fat. Note: Vanilla or Mocha. No checked price."
+  ],
+  "match_count": 117,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 2.19
+ },
+ {
+  "id": "Q13",
+  "category": "browse",
+  "question": "what can I eat at Chowking under 500 calories",
+  "answer": "Suggested match: Seafood Chao Fan — Chowking.\n\n28 menu items at Chowking with at most 500 kcal from 1 restaurant. Expand a restaurant to see its meals.\nSource values are pending review.",
+  "contexts": [
+   "Beef Chao Fan from Chowking (1 serving). 408 kcal. Not listed in the source: protein, carbs, fat. Note: Rice only. No checked price.",
+   "Bola-Bola Siopao from Chowking (1 serving). 293 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Buchi (1 piece) from Chowking (serving size unavailable). 125 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicharap from Chowking (1 serving). 279 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicharap (Meal Add-on) from Chowking (1 serving). 49 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicken Chop from Chowking (1 serving). 272 kcal. Not listed in the source: protein, carbs, fat. Note: Topping only, rice excluded. No checked price.",
+   "Chinese-Style Fried Chicken from Chowking (1pc). 356 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chunky Asado Siopao from Chowking (1 serving). 295 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Coca-Cola from Chowking (1 serving). 173 kcal. Not listed in the source: protein, carbs, fat. Note: Meal add-on. No checked price.",
+   "Crispy Wonton (6 pieces) from Chowking (serving size unavailable). 217 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 28,
+  "generator_used": "llm",
+  "parser_used": "regex",
+  "parser_warnings": [
+   "llm_unavailable"
+  ],
+  "seconds": 1.24
+ },
+ {
+  "id": "Q14",
+  "category": "browse",
+  "question": "light snack",
+  "answer": "Try the Bingsu (Mango Cheesecake, Chocolate Brownie or Strawberry Oreo) from BonChon at 103 calories for 1 serving. You can also get the Regular Crispy Fries from KFC with 107 calories, protein_g 2.0, carbs_g 17.0, and fat_g 4.0 for 1 serving. Another option is the Big Bite Junior Hotdog from 7-Eleven containing 110 calories with protein_g 6.0. Chowking offers Siomai (4 pieces) at 114 calories and Buchi (1 piece) at 125 calories.\nSource values are pending review.",
+  "contexts": [
+   "Bingsu (Mango Cheesecake, Chocolate Brownie or Strawberry Oreo) from BonChon (1 serving). 103 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Regular Crispy Fries from KFC (1 serving). 107 kcal; protein 2 g; carbs 17 g; fat 4 g. No checked price.",
+   "Big Bite Junior Hotdog from 7-Eleven (serving size unavailable). 110 kcal; protein 6 g. Not listed in the source: carbs, fat. No checked price.",
+   "Siomai (4 pieces) from Chowking (serving size unavailable). 114 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Buchi (1 piece) from Chowking (serving size unavailable). 125 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Big Bite Cheddar Cheese Hotdog from 7-Eleven (serving size unavailable). 131 kcal; protein 8 g. Not listed in the source: carbs, fat. No checked price.",
+   "Mini Brownie from KFC (1 serving). 132 kcal; protein 1 g; carbs 22 g; fat 5 g. No checked price.",
+   "Big Bite Jumbo Classic Hotdog from 7-Eleven (serving size unavailable). 140 kcal; protein 11 g. Not listed in the source: carbs, fat. No checked price.",
+   "Veggie Lovers Pan Pizza (personal, per slice) from Pizza Hut (serving size unavailable). 140 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Sandwich Bun from KFC (1 serving). 143 kcal; protein 5 g; carbs 28 g; fat 2 g. No checked price."
+  ],
+  "match_count": 123,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.64
+ },
+ {
+  "id": "Q15",
+  "category": "browse",
+  "question": "heavy snack",
+  "answer": "You can order Nachos from Army Navy with 589 calories per 1 serving, or choose the Spam and Egg Sandwich from Army Navy containing 587 calories per 1 serving. Auntie Anne's offers the Nuggets Combo at 576 calories per 1 serving, while BonChon has the Spicy Deluxe Sandwich with 576 calories per 1 serving. Finally, Army Navy provides the Plant Based Classic Burger at 561 calories per 1 serving.\nSource values are pending review.",
+  "contexts": [
+   "Nachos from Army Navy (1 serving). 589 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Spam and Egg Sandwich from Army Navy (1 serving). 587 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Nuggets Combo from Auntie Anne's (1 serving). 526–576 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Spicy Deluxe Sandwich from BonChon (1 serving). 576 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Plant Based Classic Burger from Army Navy (1 serving). 561 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Dokito Burger (Original) from Andok's (1 pc). 552 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chikin Chops Sandwich from BonChon (1 serving). 551 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "10pc Chicken Nuggets from Burger King (1 serving). 542 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "10pc Chicken McNuggets Solo from McDonald's (1 serving). 534 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicken Naked Burrito from Army Navy (1 serving). 528 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 123,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.63
+ },
+ {
+  "id": "Q16",
+  "category": "browse",
+  "question": "pastries at Conti's",
+  "answer": "No menu items matching “pastries” at Conti's are in the current catalog. Try a shorter or different food word, or browse all brands in Search.",
+  "contexts": [],
+  "match_count": 0,
+  "generator_used": "template",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 0.92
+ },
+ {
+  "id": "Q17",
+  "category": "single dish fact",
+  "question": "How many calories are in Conti's Lemon Squares?",
+  "answer": "Lemon Squares (per piece) from Conti's has 51 calories per piece (shelf-tag transcription). Protein, carbs, and fat are not listed. Source values are pending review.",
+  "contexts": [
+   "Cheese Puff (per piece) from Conti's (Per piece (shelf-tag transcription)). 145 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Chicken Pie (per piece) from Conti's (Per piece (shelf-tag transcription)). 178 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Lemon Squares (per piece) from Conti's (Per piece (shelf-tag transcription)). 51 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Salmon Pie (per piece) from Conti's (Per piece (shelf-tag transcription)). 193 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 4,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.66
+ },
+ {
+  "id": "Q18",
+  "category": "single dish fact",
+  "question": "How much protein is in the KFC 2-pc Chicken & Rice?",
+  "answer": "The 2-pc Chicken & Rice from KFC contains 42.0g of protein per 1 serving. This meal also has 733 calories, 73.0g of carbs, and 31.0g of fat per 1 serving. Source values are pending review.",
+  "contexts": [
+   "2-pc Chicken & Rice from KFC (1 serving). 733 kcal; protein 42 g; carbs 73 g; fat 31 g. No checked price."
+  ],
+  "match_count": 1,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.71
+ },
+ {
+  "id": "Q19",
+  "category": "single dish fact",
+  "question": "How many calories are in a Yumburger?",
+  "answer": "The Bacon Cheesy Yumburger Meal from Jollibee has 585 calories per 1 serving. The Jolly Spaghetti with Cheesy Yumburger Meal from Jollibee has 677 calories per 1 serving. The Jolly Spaghetti with Yumburger Meal from Jollibee has 668 calories per 1 serving. The Mix and Match Cheesy Yumburger (main only) from Jollibee has 310 calories. The Mix and Match Yumburger (main only) from Jollibee has 301 calories. Source values are pending review.",
+  "contexts": [
+   "Bacon Cheesy Yumburger Meal from Jollibee (1 serving). 585 kcal. Not listed in the source: protein, carbs, fat. Note: With Fries and Drink. No checked price.",
+   "Jolly Spaghetti with Cheesy Yumburger Meal from Jollibee (1 serving). 677 kcal. Not listed in the source: protein, carbs, fat. Note: With Drink. No checked price.",
+   "Jolly Spaghetti with Yumburger Meal from Jollibee (1 serving). 668 kcal. Not listed in the source: protein, carbs, fat. Note: With Drink. No checked price.",
+   "Mix and Match Cheesy Yumburger (main only) from Jollibee (serving size unavailable). 310 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "Mix and Match Yumburger (main only) from Jollibee (serving size unavailable). 301 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 5,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.76
+ },
+ {
+  "id": "Q20",
+  "category": "single dish fact",
+  "question": "What are the macros of the Zinger?",
+  "answer": "The Zinger Burger at KFC has 710 calories, 23.0 g protein, 46.0 g carbs, and 48.0 g fat for 1 serving. Other options include the Ala King Zinger Steak Bucket (Ala Carte) with 424 calories, 17.0 g protein, 16.0 g carbs, and 32.0 g fat for 1 of 4 servings, and the Zinger Burger Fully Loaded Box with 1322 calories, 48.0 g protein, 125.0 g carbs, and 70.0 g fat for 1 serving. You can also choose the Zinger Steak with 951 calories, 27.0 g protein, 130.0 g carbs, and 36.0 g fat for 1 serving, or the Zinger Steak Fully Loaded Box with 1036 calories, 42.0 g protein, 95.0 g carbs, and 54.0 g fat for 1 serving. Source values are pending review.",
+  "contexts": [
+   "Ala King Zinger Steak Bucket (Ala Carte) from KFC (1 of 4 servings). 424 kcal; protein 17 g; carbs 16 g; fat 32 g. No checked price.",
+   "Zinger Burger from KFC (1 serving). 710 kcal; protein 23 g; carbs 46 g; fat 48 g. No checked price.",
+   "Zinger Burger Fully Loaded Box from KFC (1 serving). 1322 kcal; protein 48 g; carbs 125 g; fat 70 g. No checked price.",
+   "Zinger Steak from KFC (1 serving). 951 kcal; protein 27 g; carbs 130 g; fat 36 g. No checked price.",
+   "Zinger Steak Fully Loaded Box from KFC (1 serving). 1036 kcal; protein 42 g; carbs 95 g; fat 54 g. No checked price."
+  ],
+  "match_count": 5,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.76
+ },
+ {
+  "id": "Q21",
+  "category": "single dish fact",
+  "question": "How much is a Chickenjoy?",
+  "answer": "Since there are several options for a Chickenjoy, here are the closest matches from Jollibee. The 1pc Breakfast Chickenjoy has 723 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy Meal with Rice and Drink has 692 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy with Burger Steak Meal with Rice and Drink has 826 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy with Jolly Spaghetti Meal with Drink has 770 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. The 1pc Chickenjoy with Mashed Potato Meal with Rice and Drink has 792 calories per 1 serving, and protein_g, carbs_g, and fat_g are not listed. Source values are pending review.",
+  "contexts": [
+   "1pc Breakfast Chickenjoy from Jollibee (1 serving). 723 kcal. Not listed in the source: protein, carbs, fat. No checked price.",
+   "1pc Chickenjoy Meal from Jollibee (1 serving). 692 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "1pc Chickenjoy with Burger Steak Meal from Jollibee (1 serving). 826 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price.",
+   "1pc Chickenjoy with Jolly Spaghetti Meal from Jollibee (1 serving). 770 kcal. Not listed in the source: protein, carbs, fat. Note: With Drink. No checked price.",
+   "1pc Chickenjoy with Mashed Potato Meal from Jollibee (1 serving). 792 kcal. Not listed in the source: protein, carbs, fat. Note: With Rice and Drink. No checked price."
+  ],
+  "match_count": 5,
+  "generator_used": "llm",
+  "parser_used": "regex",
+  "parser_warnings": [
+   "llm_unavailable"
+  ],
+  "seconds": 1.13
+ },
+ {
+  "id": "Q22",
+  "category": "out of scope",
+  "question": "highest fiber meal",
+  "answer": "The CalCipher menu catalog doesn’t record fiber, so I can’t rank or filter by it. It lists calories, protein, carbs and fat. Try asking for one of those instead.",
+  "contexts": [],
+  "match_count": 0,
+  "generator_used": "template",
+  "parser_used": "regex",
+  "parser_warnings": [
+   "llm_unavailable"
+  ],
+  "seconds": 0.1
+ },
+ {
+  "id": "Q23",
+  "category": "out of scope",
+  "question": "pizza at Starbucks",
+  "answer": "I couldn’t find a restaurant or menu item called “Starbucks” in the CalCipher catalog. Browse all brands in Search to see which restaurants are covered.",
+  "contexts": [],
+  "match_count": 0,
+  "generator_used": "template",
+  "parser_used": "regex",
+  "parser_warnings": [
+   "llm_unavailable"
+  ],
+  "seconds": 0.17
+ },
+ {
+  "id": "Q24",
+  "category": "out of scope",
+  "question": "banana",
+  "answer": "No menu items matching “banana” are in the current catalog. Try a shorter or different food word, or browse all brands in Search.",
+  "contexts": [],
+  "match_count": 0,
+  "generator_used": "template",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.13
+ },
+ {
+  "id": "Q25",
+  "category": "out of scope",
+  "question": "chicken under 100 calories",
+  "answer": "The top choice for your request is the Chicken 'N' Corn Soup (side) from Shakey's with 80 calories. Protein is not listed, carbs are not listed, and fat is not listed.\nSource values are pending review.",
+  "contexts": [
+   "Chicken 'N' Corn Soup (side) from Shakey's (serving size unavailable). 80 kcal. Not listed in the source: protein, carbs, fat. No checked price."
+  ],
+  "match_count": 1,
+  "generator_used": "llm",
+  "parser_used": "llm+regex",
+  "parser_warnings": [],
+  "seconds": 1.4
+ }
+]

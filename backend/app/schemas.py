@@ -51,6 +51,14 @@ class NutrientRanking(BaseModel):
     direction: SortDirection
 
 
+class ChatContext(BaseModel):
+    """What a chat answer searched for, sent back with the next message so a follow-up
+    ("how about at BonChon?") reuses the request itself instead of re-reading its text."""
+    model_config = ConfigDict(extra="forbid")
+    constraints: SearchConstraints
+    near: bool = False  # the search used places around the pin ("near me")
+
+
 # ---------- requests ----------
 
 
@@ -69,6 +77,8 @@ class ChatRequest(BaseModel):
     lng: Longitude
     filters: MealFilters | None = None
     previous_message: str | None = Field(None, min_length=1, max_length=MAX_QUERY_LENGTH)
+    # Preferred over previous_message: the previous answer's own `context`.
+    previous_context: ChatContext | None = None
     radius_km: float | None = Field(
         None, gt=0, le=MAX_DISTANCE_KM, description="Default search radius if the message names none"
     )
@@ -95,6 +105,9 @@ class SourceEvidence(BaseModel):
     collected_at: date | None = None
     secondary_source_url: str | None = None
     nutrition_source_url: str | None = None
+    # The menu's own note for this item ("With Rice and Drink", "Ala carte serving"), shown with it.
+    # Reviewer remarks stay in provenance "notes" and are not shown.
+    menu_note: str | None = None
 
 
 class RetrievedItem(SourceEvidence):
@@ -157,6 +170,8 @@ class InspectorTrace(BaseModel):
     retrieval_attempts: int
     generator_used: Literal["llm", "template"]
     timings_ms: dict[str, float]
+    # Item IDs given to the LLM answer writer, in prompt order (empty when it was not called).
+    writer_item_ids: list[str] = Field(default_factory=list)
 
 
 # ---------- responses ----------
@@ -173,6 +188,7 @@ class ChatResponse(BaseModel):
     ranking: NutrientRanking | None = None
     relaxation: RelaxationInfo
     inspector: InspectorTrace
+    context: ChatContext | None = None
 
 
 class BranchPin(BaseModel):

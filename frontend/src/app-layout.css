@@ -6,6 +6,8 @@
 .search-results .catalog-brand-browser { margin: 0; padding: 0; border-top: 0; }
 .chat-menu-matches .menu-records { max-height: none; overflow: visible; padding: 0; display: grid; gap: 12px; }
 .chat-menu-matches .catalog-brand-browser { margin: 0; }
+/* The menu's own note ("With Rice and Drink"), right under the serving it describes. */
+.menu-note { margin: 2px 0 0; font-size: var(--text-small); line-height: 1.5; color: rgb(var(--ink) / 0.75); }
 .menu-record-rank { margin-right: 6px; color: rgb(var(--ink) / 0.6); }
 .menu-record-brand { display: block; margin-top: 2px; font-size: var(--text-small); font-weight: 400; color: rgb(var(--ink) / 0.7); }
 @media (max-width: 760px) {
@@ -202,3 +204,70 @@ html { scroll-padding-top: 110px; }
   .home-hero { grid-template-columns: minmax(0, 1fr); }
   .home-menu-photo { max-width: 400px; justify-self: start; }
 }
+
+/* ---- Compact menu item cards ------------------------------------------------------------
+   Name and kcal on one line, one muted meta line (serving · review status · rating), the menu
+   note, macros inline, then one row of small actions. No divider lines inside a card. */
+.menu-records .menu-record { padding: 14px 16px; line-height: 1.5; }
+.menu-records .menu-record + .menu-record { margin-top: 10px; }
+.menu-record .menu-record-heading { flex-wrap: nowrap; align-items: baseline; gap: 12px; }
+.menu-record .menu-record-heading h3 { flex: 1 1 auto; font-size: var(--text-body); font-weight: 500; line-height: 1.35; }
+.menu-record .menu-energy { display: flex; align-items: baseline; gap: 4px; flex-shrink: 0; margin: 0; white-space: nowrap; }
+.menu-record .menu-energy strong { font-size: var(--text-subheading, 1.15rem); }
+.menu-record .menu-energy span { margin: 0; }
+.menu-meta { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 4px 0 0; font-size: var(--text-small); color: rgb(var(--muted)); }
+.menu-meta > * + *::before { content: "·"; margin: 0 6px; color: rgb(var(--muted)); }
+.menu-meta .menu-status { color: rgb(var(--primary)); }
+.menu-record .menu-note { margin: 2px 0 0; }
+.menu-record .menu-macros { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; border: 0; }
+.menu-record .menu-macros > div { display: flex; gap: 4px; align-items: baseline; }
+.menu-record .menu-macros dt, .menu-record .menu-macros dd { margin: 0; font-size: var(--text-small); }
+.menu-record .menu-price { margin: 6px 0 0; }
+.menu-record .goal-badge, .menu-record .goal-match, .menu-record .healthy-badge { margin-top: 6px; }
+.menu-actions { margin-top: 10px; }
+.menu-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.menu-action { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--control-line); border-radius: 999px; color: rgb(var(--ink)); font-size: var(--text-small); font-weight: 500; }
+.menu-action:hover, .menu-action[aria-expanded="true"] { background: rgb(var(--soft)); border-color: rgb(var(--primary)); }
+.menu-record .menu-evidence a { color: rgb(var(--primary)); text-underline-offset: 2px; }
+.menu-panel { margin-top: 10px; padding: 12px; border-radius: 8px; background: rgb(var(--soft)); font-size: var(--text-small); color: rgb(var(--muted)); }
+.menu-panel > p { margin: 0 0 8px; line-height: 1.5; }
+.menu-panel > p:last-child { margin: 8px 0 0; }
+.menu-plan-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.menu-plan-form label { display: grid; gap: 4px; flex: 1 1 130px; min-width: 0; color: rgb(var(--ink)); }
+.menu-plan-form input, .menu-plan-form select { width: 100%; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--control-line); border-radius: 8px; background: rgb(var(--surface)); color: rgb(var(--ink)); font-size: var(--text-small); -webkit-appearance: none; appearance: none; }
+.menu-plan-form .button-secondary { min-height: 40px; padding: 6px 14px; }
+.menu-record .menu-evidence { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 8px 0 0; padding: 0; border: 0; font-size: var(--text-compact, 0.8rem); line-height: 1.5; color: rgb(var(--muted)); }
+.menu-record .menu-evidence time { font-family: inherit; }
+
+/* Search inside a restaurant's menu. */
+.menu-search { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 10px; }
+.menu-search > svg { position: absolute; left: 12px; top: 13px; color: rgb(var(--muted)); pointer-events: none; }
+.menu-search input { flex: 1 1 100%; min-width: 0; min-height: 44px; padding: 8px 12px 8px 38px; border: 1px solid var(--control-line); border-radius: 999px; background: rgb(var(--surface)); color: rgb(var(--ink)); font-size: var(--text-body); }
+.menu-search-count, .menu-search-empty { margin: 0; font-size: var(--text-small); color: rgb(var(--muted)); }
+.menu-search-empty { padding: 12px 0; }
+
+/* The open-menu toggle sits in a solid bar so it never floats over item text. */
+.menu-toggle-bar { position: sticky; top: var(--nearby-sticky-top, 89px); z-index: 2; padding: 8px 0; background: var(--page); }
+.menu-toggle-bar .menu-toggle { position: static; }
+@media (max-width: 760px) {
+  .menu-toggle-bar { top: var(--nearby-sticky-top-phone, 73px); }
+  .menu-records .menu-record { padding: 12px 14px; }
+}
+
+/* ---- Meal plan header: even date field and view switch ---------------------------------- */
+.plan-day input { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; text-align: left; -webkit-appearance: none; appearance: none; }
+.plan-day input::-webkit-date-and-time-value { text-align: left; }
+.plan-view-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 420px; }
+.plan-view-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 10px; white-space: nowrap; }
+.plan-view-switch button:disabled { color: rgb(var(--muted)); cursor: not-allowed; }
+.plan-view-switch small { display: inline-block; padding: 1px 6px; border: 1px solid rgb(var(--line)); border-radius: 999px; font-size: var(--text-compact, 0.75rem); line-height: 1.4; }
+
+/* A menu photo shared by many items opens on demand instead of filling every card. */
+.source-photo-toggle { margin-top: 8px; font-size: var(--text-small); }
+.source-photo-toggle > summary { cursor: pointer; width: fit-content; color: rgb(var(--primary)); min-height: 32px; display: flex; align-items: center; }
+.source-photo-toggle .source-photo { margin: 8px 0 0; }
+/* Nearby's menu panel uses the same compact cards as everywhere else. */
+.brand-menu-panel .menu-records .menu-record { padding: 12px 14px; border: 1px solid rgb(var(--line)); border-radius: 8px; background: rgb(var(--surface)); }
+.brand-menu-panel .menu-records .menu-record + .menu-record { border-top: 1px solid rgb(var(--line)); margin-top: 0; }
+.brand-menu-panel .menu-records { gap: 10px 16px; }
+:root[data-theme="dark"] .brand-menu-panel .menu-records .menu-record { background: rgb(var(--soft)); }

@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -64,9 +64,12 @@ class Settings(BaseSettings):
     ocr_lang: str = "eng"
 
     # --- LLM (optional) ---
-    gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-2.5-flash"
-    llm_timeout_s: float = Field(12.0, gt=0, le=60)
+    # GEMINI_KEY is accepted as a shorter alias of GEMINI_API_KEY.
+    gemini_api_key: SecretStr | None = Field(None, validation_alias=AliasChoices("gemini_api_key", "gemini_key"))
+    # gemini-2.5-flash is no longer offered to new API keys, and gemini-3.5-flash allows only
+    # 20 free-tier requests per day per project; Flash-Lite keeps a free key usable for a demo.
+    gemini_model: str = "gemini-3.5-flash-lite"
+    llm_timeout_s: float = Field(25.0, gt=0, le=60)
 
     # --- API ---
     cors_origins: list[str] = Field(

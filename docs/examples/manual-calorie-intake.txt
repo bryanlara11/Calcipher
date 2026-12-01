@@ -1,0 +1,658 @@
+Restaurant / brand: Andoks
+Link to the post or menu: https://www.instagram.com/p/Dd0E8OOEn2O/?img_index=1
+Link to nutrition figures (if different):
+
+Item | Serving as shown | Calories (kcal) | Optional notes
+Spicy Dokito | 6pcs | 341 | 341 kcal per piece
+Dokito Frito | 1pc | 341 | Ala carte serving
+Doki2legs | 2pc leg | 274 | Ala carte serving
+Porkcharap | 1pc | 435 | Ala carte serving
+Liempo | Whole | 1664 | Ala carte serving
+Barbecue | 1 stick | 166 | Kasim
+Barbecue | 1 stick | 213 | Liempo
+BBQ Liempo | Whole | 522 | Ala carte serving
+Chicken ala Bone | 1pc | 239 | Ala carte serving
+Fried Chicken | 1pc | 601 | Ala carte serving
+Litson Kawali | Whole | 1383 | Ala carte serving
+Litson Baka | Whole | 1426 | Ala carte serving
+Steamed Rice | 1 serving | 214 | Ala carte serving
+Litson kawali Royale | Whole | 1349 | Ala carte serving
+Bicol Express | Single | 665 | Ala carte serving
+Bicol Express | Double | 992 | Ala carte serving
+Chopsuey | Whole | 376 | Ala carte serving
+Pork Sinigang | Whole | 1374 | Ala carte serving
+Sisig | Whole | 596 | Ala carte serving
+Chicken BBQ | 1pc | 465 | Ala carte serving
+Fried Chicken Meal | 1 serving | 694 | With Rice and Drink
+Chicken ala Bone Meal | 1 serving | 496 | With Rice and Drink
+Barbecue Meal | Kasim | 514 | With Rice and Drink
+Barbecue Meal | Liempo | 684 | With Rice and Drink
+Shrimpura Meal | 3 pcs | 534 | With Rice 
+Dokito Burger | 1 pc | 552 | Original
+Dokito Burger | 1 pc | 514 | Spicy
+Dokito Frito Spaghetti | 1 serving | 636 | With Drink
+Spaghetti | 1 serving | 335 | Ala carte serving
+Pancit Canton | Whole | 863 | Ala carte serving
+Mais Con Yelo | 1 serving | 254 | Ala carte serving
+Leche Flan | Small | 158 | Ala carte serving
+Beef Tapa | 1 serving | 646 | With Coffee or Hot Choco, with rice and egg
+Daing na Bangus | 1 serving | 664 | with Coffee or Hot Choco, with rice and egg
+Pork Tocino | 1 serving | 897 | With Coffee or Hot Choco, with rice and egg
+Corned Beef | 1 serving | 748 | With Coffee or Hot Choco, with rice and egg
+Langgonisa | 1 serving | 974 | With Coffee or Hot Choco, with rice and egg
+Lucban Langgonisa | 1 serving | 881 | With Coffee or Hot Choco, with rice and egg
+Kenkoy | 1 serving | 737 | With Coffee or Hot Choco, with rice and egg
+Adobo Rice | 1 serving | 665 | Ala carte serving
+Chopsuey Rice | 1 serving | 507 | Ala carte serving
+Pork Sarciado Rice | 1 serving | 649 | Ala carte serving
+Bistsix Rice | 1 serving | 505 | Ala carte serving
+Dokito Pops | 1 serving | 441 | Ala carte serving
+Litson Manok | Quarter | 366 | Ala carte serving
+Litson Manok | Super Half | 748 | Ala carte serving
+Litson Manok | Original Jumbo | 1690 | Ala carte serving
+
+----
+
+Restaurant / brand: Angkan
+Link to the post or menu: https://www.instagram.com/p/DdUBFg0EgFk/?img_index=2
+Link to nutrition figures (if different):
+
+Espresso | 1 serving | 0 | Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Macchiato / Cortado | 1 serving | 54 | Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Americano | Tall | 0 | Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Americano | Tall | 0 | Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Long Black | Short | 0 | Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Long Black | Tall | 0 | Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Cafe Latte | Short | 156 / 153 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Cafe Latte | Tall | 189 / 171 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Spanish Latte | Short | 224 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Spanish Latte | Tall | 291 / 305 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Cafe Mocha | Short | 241 / 225 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Cafe Mocha | Tall | 292 / 264 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Seasalt Yema Latte | Short | 212 / 197 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Seasalt Yema Latte | Tall | 264 / 247 | Hot / Iced, Angkan Blend (Bold & Strong) or Single Origin (Featured)
+Chocnut Latte | Short | 240 / 248 | Hot / Iced
+Chocnut Latte | Tall | 315 / 302 | Hot / Iced
+Pandan Coconut Latte | Short | 230 | Hot / Iced
+Pandan Coconut Latte | Tall | 244 | Hot / Iced
+Ube Spanish Latte | Tall | 525 | Iced
+Orange Espresso | 1 serving | 142 | Iced
+Kalamansi Espresso | 1 serving | 105 | Iced
+Mango Espresso | 1 serving | 216 | Iced
+Mango Chocolate | 1 serving | 253 | Iced
+Hinayo Cold Brew | 1 serving | 0 | 
+Sparkling Honey Americano | 1 serving | 159 | 
+Matcha Latte | Short | 222 / 249 | Hot / Iced
+Matcha Latte | Tall | 279 / 303 | Hot / Iced
+Signature Tablea | Short | 386 / 434 | Hot / Iced
+Signature Tablea | Tall | 455 / 499 | Hot / Iced
+Kalamansi | Tall | 81 | Hot
+Kalamansi | Still | 74 | Iced
+Kalamansi | Sparkling | 105 | Iced
+Lemonade | Tall | 127 | Hot
+Lemonade | Still | 178 | Iced
+Lemonade | Sparkling | 178 | Iced
+
+----
+
+Restaurant / brand: Army Navy
+Link to the post or menu: https://www.instagram.com/p/DUi0Ptmku0e/?img_index=1
+Link to nutrition figures (if different):
+
+Classic Burger | 1 serving | 511 |
+Double Burger | 1 serving | 738 |
+Bully Boy Burger | 1 serving | 878 |
+Plant Based Classic Burger | 1 serving | 561 |
+California Burger | Single | 707 |
+Californina Burger | Double | 918 |
+Starving Sailor | Steak | 628 |
+Starving Sailor | Chicken | 483 | 
+Chicken Sandwich | Chipotle | 909 |
+Chicken Sandwich | Classic | 762 |
+Chicken Sandwich | Wasabi | 762 |
+Steak Burrito | 1 serving | 523 | Burrito
+Chicken Burrito | 1 serving | 388 / 528 | Burrito / Naked Burrito 
+P.I. Burrito (Adobo Flakes) | 1 serving | 784 / 493 | Burrito / Naked Burrito
+P.I. Burrito (Sisig Baboy) | 1 serving | 866 / 779 | Burrito / Naked Burrito
+Carnitas (Pork) Burrito | 1 serving | 658 / 649 | Burrito / Naked Burrito
+Vegetable Burrito | 1 serving | 528 | Burrito
+Cheese Quesadilla | 1 serving | 356 |
+Steak Quesadilla | 1 serving | 509 |
+Chicken Quesadilla | 1 serving | 390 |
+Bacon and Cheese Quesadilla | 1 serving | 604 |
+Four Cheese Quesadilla | 1 serving | 431 |
+Crunchy Tacos | 2 pcs | 445 | 
+Steak Soft Tacos | 3 pcs | 298 |
+Carnitas (Pork) Soft Tacos | 3 pcs | 403 |
+Chicken Soft Tacos | 3 pcs | 259 |
+Naked Burrito Birria | 1 serving | 831 |
+Taco Birria | 1 serving | 858 |
+Quesadillas Birria | 1 serving | 819 |
+Fearless Fried Chicken | 2 pcs | 777 | With Rice and Pepper Gravy
+Carbonara Pasta | 1 serving | 560 | 
+Pasta and Meatballs | 1 serving | 622 |
+Clam Chowder | 1 serving | 704 | 
+Tortilla Soup | 1 serving | 109 |
+Bacon | 1 serving | 475 | With Rice and Egg
+Tocino | 1 serving | 464 | With Rice and Egg
+Hungarian Sausage | 1 serving | 485 | With Rice and Egg
+Tapa | 1 serving | 520 | With Rice and Egg
+Adobo Flakes | 1 serving | 496 | With Rice and Egg
+Longganisa | 1 serving | 630 | With Rice and Egg
+Bangus | 1 serving | 1431 | With Rice and Egg
+Classic Pancake | 1 serving | 725 |
+Spam and Egg Sandwich | 1 serving | 587 | 
+Sausage and Egg Burrito | 1 serving | 383 | 
+Steak Breakfast Burrito | 1 serving | 628 |
+Longganisa Breakfast Burrito | 1 serving | 710 |
+Freedom Fries | 1 serving | 287 |
+Onion Rings | 1 serving | 375 |
+Nachos | 1 serving | 589 |
+Curly Fries | 1 serving | 323 |
+Tortilla Chips | 1 serving | 239 |
+Churros | 1 serving | 453 |
+Classic Libertea Iced Tea | 1 serving | 89 / 177 | 500mL / 1L
+Raspberry Libertea Iced Tea | 1 serving | 105 / 211 | 500mL / 1L
+Lychee Libertea Iced Tea | 1 serving | 99 / 198 | 500mL / 1L
+Cold Brew | 1 serving | 38 | 
+Libertea Milktea | 1 serving | 206 | 
+Mocha Cold Brew | 1 serving | 321 | 
+Caramel Cold Brew | 1 serving | 272 |
+Latte Cold Brew | 1 serving | 168 |
+French Vanilla Cold Brew | 1 serving | 227 |
+Sago't Gulaman | 1 serving | 246 |
+Hot Chocolate | 1 serving | 151 |
+
+----
+
+Restaurant / brand: Ate Rica's Bacsilog
+Link to the post or menu: https://www.instagram.com/p/DUgM2YdEh1s/?img_index=1
+Link to nutrition figures (if different): https://drive.google.com/file/d/19ySWsagO_UMyOAJYYx31SEIlMjS27SBM/view?usp=drivesdk
+
+Bacsilog | 1 serving | 720 |
+Hotsilog | 1 serving | 693 |
+Footsilog | 1 serving | 652 |
+Tapsilog | 1 serving | 587 |
+Tocilog | 1 serving | 619 |
+Kebabsilog | 1 serving | 772 |
+Nuggetsilog | 1 serving | 632 |
+Bagnetsilog | 1 serving | 844 |
+Hungsilog | 1 serving | 756 |
+Saya Combo | 1 serving | 784 |
+Sulit Combo | 1 serving | 654 |
+Regular Classic Burger | 1 serving | 300 |
+Bacon Burger | 1 serving | 400 |
+
+---- 
+
+Restaurant / brand: Auntie Anne's
+Link to the post or menu: https://www.instagram.com/p/DXZckrMkrWD/?img_index=1
+Link to nutrition figures (if different):
+
+Pretzel Combo | 1 serving | 446-576 |
+Stix Combo | 1 serving | 569-613 |
+Nuggets Combo | 1 serving | 526-576 |
+Savory Combo | 1 serving | 456-576 |
+Fresh Box | 1 serving | 1646-1994 |
+Pretzel Box | 1 serving | 2100-2880 |
+Stix Box | 1 serving | 1892-2068 |
+Mix of 6 | 1 serving | 2150-2985 |
+Old Fashioned Lemonade | 1 serving | 180 / 250 | Medium / Large
+Lemonade Iced Tea | 1 serving | 276 | Medium
+Iced Tea | 1 serving | 96 | Medium
+1Lemonade (1 Liter) | 1 serving | 430 | 1L
+Belgian Choco | 1 serving | 243 | 12oz
+Iced Americano | 1 serving | 15 | 22oz
+Iced Mocha | 1 serving | 268 | 22oz
+Iced Caramel Macchiato | 1 serving | 262 | 22oz
+Iced White Chocolate Mocha | 1 serving | 272 | 22oz
+Hot Americano | 1 serving | 16 | 12oz
+Cafe Latte | 1 serving | 180 | 12oz
+Capuccino | 1 serving | 180 | 12oz
+Cafe Mocha | 1 serving | 281 | 12oz
+Caramel Macchiato | 1 serving | 263 | 12oz
+White Chocolate Mocha | 1 serving | 293 | 12oz
+
+Restaurant / brand: Banh Mi Kitchen
+Link to the post or menu: https://www.instagram.com/p/DVSi3BnEuQA/?img_index=2
+Link to nutrition figures (if different):
+
+The Classic | 1 serving | 535 / 740 | Jr. / Full
+Lemongrass Chicken | 1 serving | 510 / 667 | Jr. / Full
+Lemongrass Pork | 1 serving | 528 / 690 | Jr. / Full
+Wagyu Tapa | 1 serving | 586 / 794 | Jr. / Full
+Protein Monster | 1 serving | 628 / 899 | Jr. / Full
+Meatless Falafel | 1 serving | 451 | Full
+Pho with Beef Balls | 1 serving | 370 / 800 | Solo / Duo 
+Shrimp Pho | 1 serving | 413 | Solo 
+9pcs Baked Kani | 1 serving | 271 | 
+9pcs Gochujang Gambas | 1 serving | 328 |
+9pcs Cha Gio (Buncha) | 1 serving | 1111 |
+
+----
+
+Restaurant / brand: Bon Chon
+Link to the post or menu: https://www.instagram.com/p/Da4IGMokniS/?img_index=2
+Link to nutrition figures (if different):
+
+Sizzling Bibimbowl & Soup | 1 serving | 1137 | With Drink
+Sizzling Bibimbowl | 1 serving | 718 | With Drink 
+Bap Bowl (Chicken Poppers & Egg) | 1 serving | 671 | With Drink 
+Pork BBQ Sizzler | 1 serving | 602 | With Drink 
+Chapchae | 1 serving | 627 | kcal/pax
+Cheesybokki Pasta | 1 serving | 647 |
+Rosebokki Pasta | 1 serving | 568 | 
+Bulgogi Noodle Soup | 1 serving | 418 |
+1pc Chikin | 1 serving | 315 | 
+3pc Chikin | 1 serving | 945 |
+6pc Chikin | 1 serving | 1890 |
+8pc Chikin | 1 serving | 2520 |
+Regular Bonless Chikin | 1 serving | 339 | kcal/pax 
+Large Bonless Chikin | 1 serving | 356 | kcal/pax 
+2pc Chikin | 1 serving | 788 | With drink
+1pc Chikin | 1 serving | 510 | With drink
+2pc Chikin & Fries | 1 serving | 931 | With drink
+1pc Chikin & Fries | 1 serving | 653 | With drink
+1pc Chikin & Chapchae | 1 serving | 729 | With drink
+1pc Chikin & 4pc Mandu | 1 serving | 727 | With drink
+Bonless Chikin | 1 serving | 680 | With drink
+Chikin Poppers & Fries | 1 serving | 599 | With drink
+Chikin Dosirak | 1 serving | 854 | With drink
+Bonless Chikin Dosirak | 1 serving | 905 | With drink
+4pc Crispy Mandu | 1 serving | 581 | With drink
+Sizzling Beef Stew | 1 serving | 538 | With drink
+Sizzling Beef Bulgogi | 1 serving | 429 | With drink
+Crispy Fish | 1 serving | 1098 | With drink
+Fish & Chapchae | 1 serving | 605 | With drink
+Fish & Fries | 1 serving | 374 | With drink
+Feast Good for 4-6 | 1 serving | 823 | kcal/pax
+Chicken Good for 4 | 1 serving | 1217 | kcal/pax
+Chicken Good for 3 | 1 serving | 1097 | kcal/pax
+Fish & Chix Good for 3 | 1 serving | 585 | kcal/pax
+Chikin Chops Sandwich | 1 serving | 551 |
+Spicy Deluxe Sandwich | 1 serving | 576 |
+Snackwich | 1 serving | 384 |
+Café Koreano (Caramel or Chocolate) | 1 serving | 126 | 
+Koko Latte Café Koreano | 1 serving | 371 |
+Koko Mango Café Koreano | 1 serving | 156 |
+Kimchi Coleslaw | 1 serving | 19 |
+Korean Miso Soup | 1 serving | 76 |
+Kimchi Rice | 1 serving | 366 |
+Large Flavored Krispy Fries | 1 serving | 231 |
+Regular Flavored Krispy Fries | 1 serving | 177 |
+Bingsu (Mango Cheesecake, Chocolate Brownie or Strawberry Oreo) | 1 serving | 103 | 
+1L Iced Tea | 1 serving | 132 |
+
+
+Restaurant / brand: Burger King
+Link to the post or menu: https://www.instagram.com/p/DaMQWfxkv4k/?img_index=2
+Link to nutrition figures (if different):
+
+1pc Chunky Chicken Fillet (Mushroom Gravy) Meal | 1 serving | 582 |
+2pc Chunky Chicken Fillet (Mushroom Gravy) Meal | 1 serving | 724 |
+1pc Chunky Chicken Fillet (Smoky BBQ) Meal | 1 serving | 646 |
+2pc Chunky Chicken Fillet (Smoky BBQ) Meal | 1 serving | 854 |
+1pc Chunky Chicken Fillet (Creamy Parm) Meal | 1 serving | 590 |
+2pc Chunky Chicken Fillet (Creamy Parm) Meal | 1 serving | 743 |
+X-tra Long Chicken Jr. Meal | 1 serving | 612 | With Fries and Drink
+X-tra Long Chicken Jr. with Cheese Meal | 1 serving | 687 | With Fries and Drink
+X-tra Long Chicken Meal | 1 serving | 950 | With Fries and Drink
+X-tra Long Chicken with Cheese Meal | 1 serving | 1099 | With Fries and Drink
+Whopper Jr. Meal | 1 serving | 614 | With Fries and Drink
+Whopper Jr. with Cheese Meal | 1 serving | 689 | With Fries and Drink
+Double Whopper Jr. Meal | 1 serving | 714 | With Fries and Drink
+Double Whopper Jr. with Cheese Meal | 1 serving | 789 | With Fries and Drink
+Whopper Meal | 1 serving | 916 | With Fries and Drink
+Whopper with Cheese Meal | 1 serving | 1065 | With Fries and Drink
+Double Whopper Meal | 1 serving | 1141 | With Fries and Drink
+Double Whopper with Cheese Meal | 1 serving | 1290 | With Fries and Drink
+4-Cheese Whopper Jr. Meal | 1 serving | 662 | With Fries and Drink
+Double 4-Cheese Whopper Jr. Meal | 1 serving | 762 | With Fries and Drink
+4-Cheese Whopper Meal | 1 serving | 1017 | With Fries and Drink
+Double 4-Cheese Whopper Meal | 1 serving | 1242 | With Fries and Drink
+Chicken King Meal | 1 serving | 877 | With Fries and Drink
+Spicy Chicken King Meal | 1 serving | 903 | With Fries and Drink
+BLT Spicy Chicken King Meal | 1 serving | 936 | With Fries and Drink
+Plant-Based Whopper Jr. Meal | 1 serving | 618 | With Fries and Drink
+Plant-Based Whopper Meal | 1 serving | 950 | With Fries and Drink
+Mushroom Swiss King Jr. Meal | 1 serving | 586 | With Fries and Drink
+Mushroom Swiss King Meal | 1 serving | 853 | With Fries and Drink
+Bacon King Jr. Meal | 1 serving | 708 | With Fries and Drink
+Bacon King Meal | 1 serving | 1052 | With Fries and Drink
+Quarter Pound King Meal | 1 serving | 864 | With Fries and Drink
+Cheeseburger Jr. Meal | 1 serving | 576 | With Fries and Drink
+Double Flame-Grilled Cheeseburger Jr. Meal | 1 serving | 714 | With Fries and Drink
+Jr. King's Bucket Sampler | 1 serving | 278 | 
+King's Bucket Sampler | 1 serving | 685 | 
+4pc King's Wings | 1 serving | 263 |
+6pc King's Wings | 1 serving | 394 |
+10pc King's Wings | 1 serving | 657 |
+Medium Thick-Cut Fries / Hashbites | 1 serving | 297 |
+Large Thick-Cut Fries / Hashbites | 1 serving | 356 |
+Bucket Thick-Cut Fries / Hashbites | 1 serving | 712 |
+Medium Onion Rings | 1 serving | 351 |
+Large Onion Rings | 1 serving | 415 |
+Bucket Onion Rings | 1 serving | 831 |
+4pc Chicken Nuggets | 1 serving | 210 |
+6pc Chicken Nuggets | 1 serving | 315 |
+10pc Chicken Nuggets | 1 serving | 542 |
+King Fusion made with Reese's | 1 serving | 257 | Caramel or Chocolate
+King Fusion with Biscoff | 1 serving | 293 |
+Chocolate Sundae | 1 serving | 237 |
+Caramel Sundae | 1 serving | 247 |
+Medium Matcha Espresso | 1 serving | 275 |
+Large Matcha Espresso | 1 serving | 364 |
+Medium Matcha Espresso (Affogato-style) | 1 serving | 288 |
+Large Matcha Espresso (Affogato-style) | 1 serving | 358 |
+Medium Salted Caramel | 1 serving | 237 |
+Large Salted Caramel | 1 serving | 324 |
+Medium Salted Caramel (Affogato-style) | 1 serving | 297 |
+Large Salted Caramel (Affogato-style) | 1 serving | 360 |
+Medium Mocha | 1 serving | 229 |
+Large Mocha | 1 serving | 341 |
+Medium Mocha (Affogato-style) | 1 serving | 279 |
+Large Mocha (Affogato-style) | 1 serving | 325 |
+Medium Vanilla | 1 serving | 184 |
+Large Vanilla | 1 serving | 250 |
+Medium Vanilla (Affogato-style) | 1 serving | 196 |
+Large Vanilla (Affogato-style) | 1 serving | 244 |
+Medium Sweet Black | 1 serving | 120 |
+Large Sweet Black | 1 serving | 160 |
+Medium Sweet Black (Affogato-style) | 1 serving | 140 |
+Large Sweet Black (Affogato-style) | 1 serving | 168 |
+Hot Roast Coffee (8 oz) | 1 serving | 0.11 |
+
+----
+
+Restaurant / brand: Chowking
+Link to the post or menu: https://www.instagram.com/p/DU5D5u_EicH/?img_index=2
+Link to nutrition figures (if different):
+
+4pc Chicken & Chao Fan Platter Bundle (Good for 4) | 1 serving | 1320 | With 4pc Buchi and Drinks
+4pc Chicken & Pancit Canton Platter Bundle (Good for 4) | 1 serving | 1366 | With 4pc Buchi and Drinks
+Siomai Chao Fan Platter Bundle (Good for 3) | 1 serving | 963 | With 3pc Buchi and Drinks
+Siomai & Pancit Canton Platter Bundle (Good for 3) | 1 serving | 1124 | With 3pc Buchi and Drinks
+Sweet & Sour Pork Platter | 1 serving | 279 |
+Sweet & Sour Chicken Platter | 1 serving | 320 |
+Sweet & Sour Fish Platter | 1 serving | 245 |
+Pancit Canton Platter | 1 serving | 356 |
+Buchi | 1pc | 125 | 
+6pc Buchi | 1 serving | 750 |
+12pc Buchi | 1 serving | 1500 |
+Family Lauriat (Good for 4) | 1 serving | 1523 | With Chicken, Pancit, Egg Fried Rice, Siomai, Buchi, Chicharap and Drinks
+Family Lauriat (Good for 6) | 1 serving | 1434 | With Chicken, Pancit, Egg Fried Rice, Siomai, Buchi, Chicharap and Drinks
+Chinese-Style Fried Chicken | 1pc | 356 | 
+4pc Chinese-Style Fried Chicken Box | 1 serving | 1424 |
+6pc Chinese-Style Fried Chicken Box | 1 serving | 2136 |
+8pc Chinese-Style Fried Chicken Box | 1 serving | 2848 |
+Sweet & Sour Pork with Rice | 1 serving | 748 | With Drink
+Sweet & Sour Chicken with Rice | 1 serving | 789 | With Drink
+Sweet & Sour Fish with Rice | 1 serving | 714 | With Drink
+Braised Beef with Rice | 1 serving | 674 | With Drink
+Chix & Sauce with Rice | 1 serving | 766 | With Drink
+Wonton Soup | 1 serving | 59 | Add-on
+Small Halo-Halo Supreme | 1 serving | 362 |
+Medium Halo-Halo Supreme | 1 serving | 491 |
+Steamed Siomai | 1 serving | 115 | Topping only, rice excluded
+Lumpiang Shanghai | 1 serving | 179 | Topping only, rice excluded
+Crispy Wonton | 1 serving | 225 | Topping only, rice excluded
+Chicken Chop | 1 serving | 272 | Topping only, rice excluded
+Fried Siomai | 1 serving | 166 | Topping only, rice excluded
+Pork Chao Fan | 1 serving | 551 | Rice only
+Spicy Chao Fan | 1 serving | 509 | Rice only
+Beef Chao Fan | 1 serving | 408 | Rice only
+Seafood Chao Fan | 1 serving | 494 | Rice only
+Coca-Cola | 1 serving | 173 | Meal add-on
+Chicharap | 1 serving | 49 | Meal add-on
+1pc Chinese-Style Fried Chicken with Egg Fried Rice | 1 serving | 935 | 
+1pc Chinese-Style Fried Chicken with Chao Fan | 1 serving | 1130 | 
+1pc Chinese-Style Fried Chicken with Pancit Canton | 1 serving | 1242 | 
+1pc Chinese-Style Fried Chicken with Plain Rice | 1 serving | 839 | 
+Chinese-Style Fried Chicken Lauriat | 1 serving | 1207 | 
+Sweet & Sour Pork Lauriat | 1 serving | 1117 | 
+Sweet & Sour Chicken Lauriat | 1 serving | 1186 | 
+Sweet & Sour Fish Lauriat | 1 serving | 1083 | 
+Chinese-Style Fried Chicken Lauriat Ala Carte | 1 serving | 1035 |
+Chunky Asado Siopao | 1 serving | 295 |
+Bola-Bola Siopao | 1 serving | 293 |
+Fried Siopao (Asado) | 1 serving | 273 |
+4pc Siomai | 1 serving | 114 |
+Spicy Wonton | 1 serving | 225 |
+Crispy Wonton | 1 serving | 217 |
+Wonton Soup | 1 serving | 59 |
+Chicharap | 1 serving | 279 |
+Stir-Fried Bok Choy | 1 serving | 31 |
+Kangkong with Bagoong | 1 serving | 65 |
+Pancit Canton | 1 serving | 885 |
+Wonton Mami | 1 serving | 514 |
+Beef Mami | 1 serving | 625 |
+Beef Wonton Mami | 1 serving | 589 |
+Wonton Mami Ala Carte | 1 serving | 342 |
+Chicken Chop with Egg Fried Rice | 1 serving | 841 |
+Chicken Chop with Rice | 1 serving | 693 |
+Chicken Chop with Rice Ala Carte | 1 serving | 520 |
+Siomai Chao Fan with Egg | 1 serving | 773 |
+Pork Chao Fan with Egg | 1 serving | 658 |
+Chinese Pork Longganisa | 1 serving | 691 |
+Beef Tapa | 1 serving | 600 |
+King's Special | 1 serving | 663 |
+
+----
+
+Restaurant / brand: Jollibee
+Link to the post or menu: https://www.instagram.com/p/DUgQS-HklGu/?img_index=1
+Link to nutrition figures (if different):
+
+Yumburger Meal | 1 serving | 558 | With Fries and Drink
+Original Cheesy Yumburger Meal | 1 serving | 567 | With Fries and Drink
+Bacon Cheesy Yumburger Meal | 1 serving | 585 | With Fries and Drink
+Special Cheesy Yumburger Meal | 1 serving | 565 | With Fries and Drink
+Champ Meal | 1 serving | 849 | With Fries and Drink
+Champ Jr. Meal | 1 serving | 588 | With Fries and Drink
+Aloha Champ Jr. Meal | 1 serving | 666 | With Fries and Drink
+Crunchy Chicken Sandwich Meal | 1 serving | 564 | With Fries and Drink
+Lettuce & Tomato | 1 serving | 5 | Crunchy Chicken Sandwich add-on
+Bucket Fries | 1 bucket | 485 |
+Jolly Hotdog Meal | 1 serving | 632 | With Fries and Drink
+6pc Chicken Nuggets Meal | 1 serving | 528 | With Fries and Drink
+10pc Chicken Nuggets Solo | 1 serving | 452 | 
+1pc Burger Steak Meal | 1 serving | 423 | With Rice and Drink
+2pc Burger Steak Meal | 1 serving | 557 | With Rice and Drink
+1pc Burger Steak with Rice and Fries Meal | 1 serving | 605 | With Fries and Drink
+6pc Burger Steak Family Pan | 1 pan | 806 | Whole pan
+8pc Burger Steak Family Pan | 1 pan | 1074 | Whole pan
+1pc Burger Steak with Chickenjoy Meal | 1 serving | 826 |
+1pc Pepper Cream Chicken Fillet Meal | 1 serving | 517 | With Rice and Drink
+1pc Tomato n' Cheese Chicken Fillet Meal | 1 serving | 431 | With Rice and Drink
+Pepper Cream Chicken Fillet with Rice and Fries Meal | 1 serving | 699 | With Fries and Drink
+Pepper Cream Chicken Fillet with Jolly Spaghetti Meal | 1 serving | 596 | With Drink
+2pc Tomato n' Cheese Chicken Fillet Meal | 1 serving | 573 | With Rice and Drink
+1pc Chickenjoy Meal | 1 serving | 692 | With Rice and Drink
+2pc Chickenjoy Meal | 1 serving | 1094 | With Rice and Drink
+1pc Chickenjoy with Rice and Fries Meal | 1 serving | 874 | With Fries and Drink
+1pc Chickenjoy with Jolly Spaghetti Meal | 1 serving | 770 | With Drink
+1pc Chickenjoy with Palabok Meal | 1 serving | 795 | With Drink
+1pc Chickenjoy with Mashed Potato Meal | 1 serving | 792 | With Rice and Drink
+1pc Chickenjoy with Burger Steak Meal | 1 serving | 826 | With Rice and Drink
+4pc Chickenjoy Bucket | 1 bucket | 1611 | 
+6pc Chickenjoy Bucket | 1 bucket | 2417 | 
+8pc Chickenjoy Bucket | 1 bucket | 3223 | 
+Jolly Spaghetti Meal | 1 serving | 549 | With Fries and Drink
+Jolly Spaghetti with Yumburger Meal | 1 serving | 668 | With Drink
+Jolly Spaghetti with Cheesy Yumburger Meal | 1 serving | 677 | With Drink
+Jolly Spaghetti with Burger Steak Meal | 1 serving | 715 | With Rice and Drink
+Jolly Spaghetti Family Pan | 1 pan | 1170 | Whole pan, 4 servings
+Super Meal A (Chickenjoy, Burger Steak & Half Jolly Spaghetti) | 1 serving | 972 | With Rice and Drink
+Super Meal B (Chickenjoy, Rice & Half Jolly Spaghetti) | 1 serving | 1020 | With Fries and Drink
+Super Meal C (Yumburger & Half Jolly Spaghetti) | 1 serving | 704 | With Fries and Drink
+Jolly Spaghetti | 1 serving | 292 | Mix & Match main only
+1pc Burger Steak with Rice | 1 serving | 348 | Mix & Match main only
+Yumburger | 1 serving | 301 | Mix & Match main only
+Jolly Hotdog | 1 serving | 375 | Mix & Match main only
+Cheesy Yumburger | 1 serving | 310 | Mix & Match main only
+Crunchy Chicken Sandwich | 1 serving | 307 | Mix & Match main only
+Peach Mango Pie | 1 serving | 214 | Mix & Match side
+Jolly Crispy Fries | 1 serving | 182 | Mix & Match side
+Choco Sundae | 1 serving | 247 | Mix & Match side
+Soda Float | 1 serving | 186 | Mix & Match side
+Regular Iced Mocha | 1 serving | 131 | 
+Large Iced Mocha | 1 serving | 179 |
+Mocha Float | 1 serving | 195 |
+Regular Iced Vanilla | 1 serving | 247 |
+Large Iced Vanilla | 1 serving | 370 |
+Vanilla Float | 1 serving | 295 |
+Regular Iced Latte | 1 serving | 100 |
+Large Iced Latte | 1 serving | 138 |
+2pc Pancakes | 1 serving | 371 | With Drink
+Bacon, Egg & Cheese Sandwich | 1 serving | 342 | With Drink
+Bacon, Egg & Cheese Pancake Sandwich | 1 serving | 361 | With Drink
+Hot Chocolate | 1 serving | 90 |
+Hot Fresh Brew | 1 serving | 0 |
+Longganisa Breakfast Meal | 1 serving | 448 | With Rice, Egg and Drink
+Corned Beef Breakfast Meal | 1 serving | 561 | With Rice, Egg and Drink
+Beef Tapa Breakfast Meal | 1 serving | 558 | With Rice, Egg and Drink
+Hotdog Breakfast Meal | 1 serving | 580 | With Rice, Egg and Drink
+1pc Breakfast Chickenjoy | 1 serving | 723 |
+
+----
+
+Restaurant / brand: McDonalds
+Link to the post or menu: https://www.instagram.com/p/DU5DBhQkizf/?img_index=1
+Link to nutrition figures (if different):
+
+Double Cheeseburger Meal (Medium) | 1 serving | 790 | With Medium Fries and Drink
+Double Cheeseburger Meal (Small) | 1 serving | 696 | With Small Fries and Drink
+Cheeseburger Meal (Medium) | 1 serving | 645 | With Medium Fries and Drink
+Cheeseburger Meal (Small) | 1 serving | 551 | With Small Fries and Drink
+Big Mac Meal (Medium) | 1 serving | 1073 | With Medium Fries and Drink
+Big Mac Meal (Small) | 1 serving | 979 | With Small Fries and Drink
+Quarter Pounder with Cheese Meal (Medium) | 1 serving | 842 | With Medium Fries and Drink
+Quarter Pounder with Cheese Meal (Small) | 1 serving | 748 | With Small Fries and Drink
+Crispy Chicken Sandwich Meal (Medium) | 1 serving | 696 | With Medium Fries and Drink
+Crispy Chicken Sandwich Meal (Small) | 1 serving | 602 | With Small Fries and Drink
+McChicken Meal (Medium) | 1 serving | 679 | With Medium Fries and Drink
+McChicken Meal (Small) | 1 serving | 585 | With Small Fries and Drink
+McFlurry Matcha with Oreo | 1 serving | 644 |
+McFlurry with Oreo | 1 serving | 501 |
+Medium Coke McFloat | 1 serving | 263 |
+Sundae | 1 serving | 369 | Hot Fudge or Hot Caramel
+Apple Pie | 1 serving | 182 |
+1pc Chicken McDo Meal (Medium) | 1 serving | 806 | With Medium Fries and Drink
+1pc Chicken McDo Meal (Small) | 1 serving | 712 | With Small Fries and Drink
+1pc Chicken McDo with Extra Rice Meal | 1 serving | 683 | With Small Drink
+2pc Chicken McDo Meal (Medium) | 1 serving | 1082 | With Medium Fries and Drink
+2pc Chicken McDo Meal (Small) | 1 serving | 998 | With Small Fries and Drink
+1pc Chicken McDo with McSpaghetti Meal (Medium) | 1 serving | 981 | With Medium Fries and Drink
+1pc Chicken McDo with McSpaghetti Meal (Small) | 1 serving | 887 | With Small Fries and Drink
+McSpaghetti Meal (Medium) | 1 serving | 694 | With Medium Fries and Drink
+McSpaghetti Meal (Small) | 1 serving | 600 | With Small Fries and Drink
+Crispy Chicken Fillet Ala King Meal (Medium) | 1 serving | 704 | With Medium Fries and Drink
+Original Crispy Chicken Fillet Meal (Medium) | 1 serving | 665 | With Medium Fries and Drink
+8pc Chicken McDo McShare Box | 1 box | 2292 | Whole box
+6pc Chicken McDo McShare Box | 1 box | 1719 | Whole box
+10pc Chicken McNuggets Solo | 1 serving | 534 |
+6pc Chicken McNuggets Meal (Medium) | 1 serving | 641 | With Medium Fries and Drink
+Medium McCafé Flavored Iced Coffee | 1 serving | 89 | Vanilla or Mocha
+Medium Iced Tea | 1 serving | 98 |
+Medium Apple Juice | 1 serving | 81 |
+Medium Coffee McFloat | 1 serving | 370 |
+Regular Premium Roast Coffee | 1 serving | 2.4 |
+BFF Fries | 1 serving | 783 |
+Large Fries | 1 serving | 462 |
+Medium Fries | 1 serving | 321 |
+Regular Fries | 1 serving | 227 |
+Medium Royal McFloat | 1 serving | 284 |
+Medium Coke McFloat | 1 serving | 263 |
+Medium Coke McFloat with Hot Fudge | 1 serving | 263 |
+Medium Coke | 1 serving | 103 |
+Medium Coke Zero | 1 serving | 0 |
+Medium Sprite | 1 serving | 140 |
+Plain Sundae | 1 serving | 278 |
+Medium Apple Juice | 1 serving | 81 |
+Sulit Busog Crispy Chicken Fillet Ala King with Extra Rice Meal | 1 serving | 581 | With Drink
+Sulit Busog Crispy Chicken Fillet with Extra Rice Meal | 1 serving | 542 | With Drink
+Sulit Busog 1pc Mushroom Pepper Steak with Extra Rice Meal | 1 serving | 529 | With Drink
+Sulit Busog 1pc Chicken McDo Meal | 1 serving | 485 | With Rice and Drink
+Sulit Busog 1pc Chicken McDo with Extra Rice Meal | 1 serving | 683 | With Drink
+Sulit Busog 1pc Mushroom Pepper Steak Meal | 1 serving | 331 | With Rice and Drink
+Sulit Busog Cheeseburger Meal | 1 serving | 324 | With Fries and Drink
+McCafé Cereal Milk Iced Coffee | 1 serving | 138 |
+McCafé Cereal Milk Iced Latte | 1 serving | 282 | 
+McCafé Cereal Milk Premium Roast Coffee | 1 serving | 91 |
+Mochaccino | 1 serving | 239 |
+Café Latte | 1 serving | 143 |
+Cappuccino | 1 serving | 110 |
+Americano | 1 serving | 2 |
+McCafé Premium Roast Coffee | 1 serving | 3 |
+Iced Mocha | 1 serving | 98 |
+Iced Latte | 1 serving | 222 |
+Iced Americano | 1 serving | 2 |
+McCafé Iced Coffee Original with Vanilla | 1 serving | 89 |
+McCafé Iced Coffee Mocha | 1 serving | 98 |
+McCafé Iced Coffee Original | 1 serving | 78 |
+McCafé Iced Coffee Black | 1 serving | 2 |
+McCafé Coffee McFloat | 1 serving | 370 |
+Galaxy Truffle Mushroom Cheeseburger Meal (Cosmic Raspberry McFloat) | 1 serving | 403 | With Fries and Drink
+Galaxy Truffle Mushroom Cheeseburger Meal (Cosmic Cucumelon McFloat) | 1 serving | 403 | With Fries and Drink
+Medium Fries with Medium Cosmic Raspberry McFloat | 1 serving | 321 |
+Medium Fries with Medium Cosmic Cucumelon McFloat | 1 serving | 321 |
+Hazelrock McFlurry | 1 serving | 686 |
+Sulit Busog 2pc Mushroom Pepper Steak Meal | 1 serving | 463 | With Rice and Small Drink
+Sulit Busog 2pc Golden Curry Fillet Meal | 1 serving | 607 | With Rice and Drink
+Sulit Busog 2pc Crispy Chicken Fillet Meal | 1 serving | 528 | With Rice and Drink
+Sulit Busog 2pc Crispy Chicken Fillet Ala King Meal | 1 serving | 568 | With Rice and Drink
+1pc Chicken McDo | 1 serving | 485 | With Rice
+1pc Spicy Chicken McDo | 1 serving | 521 | With Rice
+2pc Chicken McDo | 1 serving | 771 | With Rice
+2pc Spicy Chicken McDo | 1 serving | 845 | With Rice
+1pc Chicken McDo with Sundae Cone & Drink | 1 serving | 485 | 
+1pc Chicken McDo with Rice & Coke McFloat | 1 serving | 485 | 
+1pc Chicken McDo and McSpaghetti | 1 serving | 660 |
+1pc Spicy Chicken McDo with McSpaghetti | 1 serving | 696 |
+Crispy Chicken Fillet | 1 serving | 344 | With Rice
+Crispy Chicken Fillet Ala King | 1 serving | 383 | With Rice
+Golden Curry Fillet with Rice | 1 serving | 370 |
+Sulit Busog 1pc Chicken McDo Meal | 1 serving | 485 | With Rice and Drink
+Sulit Busog 1pc Chicken McDo with Extra Rice Meal | 1 serving | 683 | With Drink
+Sulit Busog 2pc Golden Curry Fillet Meal | 1 serving | 607 | With Rice and Drink
+Sulit Busog 2pc Crispy Chicken Fillet Meal | 1 serving | 528 | With Rice and Drink
+Sulit Busog 2pc Crispy Chicken Fillet Ala King Meal | 1 serving | 568 | With Rice and Drink
+Sulit Busog Crispy Chicken Fillet with Extra Rice Meal | 1 serving | 542 | With Drink
+Sulit Busog Crispy Chicken Fillet Ala King with Extra Rice Meal | 1 serving | 581 | With Drink
+Sulit Busog Golden Curry Fillet with Extra Rice Meal | 1 serving | 568 | With Drink
+Sulit Busog 1pc Mushroom Pepper Steak Meal | 1 serving | 331 | With Rice and Drink
+Sulit Busog 2pc Mushroom Pepper Steak Meal | 1 serving | 463 | With Rice and Small Drink
+Sulit Busog 1pc Mushroom Pepper Steak with Extra Rice Meal | 1 serving | 529 | With Drink
+Sulit Busog Cheeseburger Meal | 1 serving | 324 | With Fries and Drink
+6pc Chicken McNuggets | 1 serving | 320 |
+10pc Chicken McNuggets | 1 serving | 534 |
+20pc Chicken McNuggets | 1 serving | 1067 |
+4pc Chicken McNuggets Happy Meal | 1 serving | 213 | With Fries and Drink
+1pc Chicken McDo Happy Meal | 1 serving | 485 | With Rice, Fries and Drink
+Burger McDo Happy Meal | 1 serving | 354 | With Fries and Drink
+McSpaghetti Happy Meal | 1 serving | 373 | With Fries and Drink
+McChicken | 1 serving | 358 |
+Crispy Chicken Sandwich | 1 serving | 376 |
+Crispy Chicken Sandwich with Lettuce & Tomato | 1 serving | 380 |
+Galaxy Truffle Mushroom Cheeseburger | 1 serving | 403 |
+Galaxy Truffle Mushroom Double Cheeseburger | 1 serving | 647 |
+Galaxy Truffle Mushroom Cheeseburger Meal (Cosmic Raspberry McFloat) | 1 serving | 403 | With Fries and Drink
+Galaxy Truffle Mushroom Cheeseburger Meal (Cosmic Cucumelon McFloat) | 1 serving | 403 | With Fries and Drink
+Cheeseburger with Dunk Meal | 1 serving | 324 | With Medium Fries and Drink
+Ebi Burger with Dunk Meal | 1 serving | 428 | With Medium Fries and Drink
+Ebi Burger | 1 serving | 428 |
+Big Mac | 1 serving | 752 | 
+Quarter Pounder with Cheese | 1 serving | 521 |
+Double Cheeseburger | 1 serving | 469 |
+Cheeseburger with Lettuce and Tomatoes | 1 serving | 329 |
+Double Cheeseburger with Lettuce & Tomatoes | 1 serving | 474 |
+Triple Cheeseburger | 1 serving | 614 |
+Cheesy Burger McDo | 1 serving | 401 |
+Burger McDo | 1 serving | 354 |
+Burger McDo with Lettuce & Tomato | 1 serving | 359 |
+McSpaghetti | 1 serving | 373 |
+McSpaghetti with Burger McDo and Small Drink | 1 serving | 727 |
+1pc Mushroom Pepper Steak | 1 serving | 331 | With Rice
+2pc Mushroom Pepper Steak | 1 serving | 463 | With Rice
+
+

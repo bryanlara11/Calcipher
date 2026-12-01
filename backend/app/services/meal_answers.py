@@ -10,7 +10,18 @@ def help_answer(message):
     return None
 
 
+PRICES_SOON = "Prices are coming soon, so items without a price can't appear in budget searches yet."
+
+
+def _has_price(item):
+    return item.price_php is not None and item.is_verified and item.price_source_url
+
+
 def direct_answer(items, field):
+    if field == "price" and items and not any(_has_price(item) for item in items):
+        first = items[0]
+        return (f"Prices are coming soon. CalCipher doesn't have prices for {first.brand_name}'s "
+                f"{first.food_item} or other menu items yet.")
     if not items:
         return "I don’t have a matching item in the current menu catalog. Try the restaurant name and dish together, or browse all brands in Search."
     lines = []
@@ -19,7 +30,7 @@ def direct_answer(items, field):
         if field == "calories":
             value = f"{item.calorie_label} kcal"
         elif field == "price":
-            value = (f"Source price PHP {item.price_php:.2f}; confirm at the branch" if item.price_php is not None and item.is_verified and item.price_source_url else "No checked price is available")
+            value = (f"Source price PHP {item.price_php:.2f}; confirm at the branch" if _has_price(item) else "Price coming soon")
         elif field == "macros":
             value = ", ".join(f"{label} {getattr(item,key):g} g" if getattr(item,key) is not None else f"{label} not listed" for label,key in [("Protein","protein_g"),("carbs","carbs_g"),("fat","fat_g")])
         else:
@@ -113,7 +124,7 @@ def menu_answer(items, total, constraints, ranking=None, *, missing_count=0, bra
         elif terms:
             message += " Try a shorter or different food word, or browse all brands in Search."
         if constraints.max_price_php is not None:
-            message += " Items without a verified price are excluded from budget searches."
+            message += " " + PRICES_SOON
         return message
 
     if ranking:
@@ -123,7 +134,8 @@ def menu_answer(items, total, constraints, ranking=None, *, missing_count=0, bra
         lines = [f"{best} {label}{where}{what}{within}:"]
         for n, item in enumerate(items[:RANKED_LINES], 1):
             lines.append(f"{n}. {item.food_item} — {item.brand_name}: {_item_facts(item, field)}"
-                         + (f" · {item.serving_size}" if item.serving_size else ""))
+                         + (f" · {item.serving_size}" if item.serving_size else "")
+                         + (f" · {item.menu_note}" if item.menu_note else ""))
         top = _rank_value(items[0], field)
         ties = sum(1 for item in items if _rank_value(item, field) == top)
         if ties > 1:

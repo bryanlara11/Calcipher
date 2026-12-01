@@ -16,13 +16,15 @@ export function brandPhoto(slug) {
   }[slug] || catalogMedia.brands[slug] || null;
 }
 
-export default function SourcePhoto({ item }) {
+// `compact` folds the photo behind a small "Menu photo" toggle, for lists where many items share it.
+export default function SourcePhoto({ item, compact = false }) {
   const photo = item.source_images?.map(name => PHOTOS[name]).find(Boolean)
     || (item.source_post_url === "https://www.instagram.com/p/DXjQ6Htkr9h/" && /baked buns/i.test(item.food_item)
       ? { url: "/media/tim-ho-wan-pork-buns-source.webp", source: item.source_post_url, note: "Original source screenshot.", alt: "Source screenshot showing Tim Ho Wan baked buns with BBQ pork" } : null);
   if (!photo) return null;
   const [width, height] = catalogMedia.dimensions[photo.url] || [];
-  return <figure className="source-photo"><a href={photo.url} target="_blank" rel="noreferrer" aria-label={`Open full image: ${photo.alt}`}><img src={photo.url} alt={photo.alt} width={width} height={height} loading="lazy" decoding="async" /></a>
+  const figure = <figure className="source-photo"><a href={photo.url} target="_blank" rel="noreferrer" aria-label={`Open full image: ${photo.alt}`}><img src={photo.url} alt={photo.alt} width={width} height={height} loading="lazy" decoding="async" /></a>
     <figcaption><span><a href={photo.url} target="_blank" rel="noreferrer">View full image ↗</a>{photo.source && <> · <a href={photo.source} target="_blank" rel="noreferrer">Image source</a></>}</span>{photo.note && <span>{photo.note}</span>}</figcaption>
   </figure>;
+  return compact ? <details className="source-photo-toggle"><summary>Menu photo</summary>{figure}</details> : figure;
 }

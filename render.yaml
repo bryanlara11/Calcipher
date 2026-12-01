@@ -15,8 +15,10 @@ services:
         fromDatabase:
           name: calcipher-db
           property: connectionString
+      # The calcipher-web static site below calls this API from its own origin. If Render gives that
+      # site a different URL (because the name was taken), put that URL here.
       - key: CORS_ORIGINS
-        value: "[]"
+        value: '["https://calcipher-web.onrender.com"]'
       # Server-only Places API (New) key.
       - key: GOOGLE_PLACES_API_KEY
         sync: false
@@ -27,6 +29,27 @@ services:
       # Public Overpass mirrors can take ~30 s to stream a 2 km result to a cloud host.
       - key: OVERPASS_TIMEOUT_S
         value: "45"
+
+  # The frontend again, as a static site. Static sites never sleep, so on a cold start visitors get
+  # CalCipher's own logo screen (index.html) while it waits for the API above to wake, instead of
+  # Render's holding page. Share this site's URL; the API URL still works but shows Render's page.
+  - type: web
+    name: calcipher-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --no-audit --no-fund && npm run build
+    staticPublishPath: dist
+    envVars:
+      # Public URL of the API service above (Settings > URL in the Render dashboard).
+      - key: VITE_API_BASE
+        value: https://calcipher.onrender.com
+      # Same browser key as the API service; also allow https://calcipher-web.onrender.com/* on it.
+      - key: VITE_GOOGLE_MAPS_API_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
 
 databases:
   - name: calcipher-db

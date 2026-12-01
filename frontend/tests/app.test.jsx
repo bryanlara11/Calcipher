@@ -9,7 +9,8 @@ import MealSearch, { buildMealQuery } from "../src/components/MealSearch.jsx";
 import ChatPanel, { MealResults, NutritionPanel } from "../src/components/ChatPanel.jsx";
 import { changeSystemTheme } from "./setup.js";
 import { branchKey, mergeListings } from "../src/components/mapListings.js";
-import { BranchPopup } from "../src/components/MapPopup.jsx";
+import { BranchPopup, BrandMenu, MenuRecords } from "../src/components/MapPopup.jsx";
+import { menuMatcher } from "../src/menuSearch.js";
 import GoalBadge, { matchesNutritionGoals } from "../src/components/GoalBadge.jsx";
 import { FAVORITES_KEY } from "../src/favorites.js";
 import { PLAN_KEY, nutritionTotals } from "../src/mealPlan.js";
@@ -73,6 +74,28 @@ it("sends the last successful meal context with a chat follow-up", async () => {
   expect(requests[1].previous_message).toContain("under 500 kcal");
 });
 
+it("sends the previous answer's own context, not rebuilt text, when the server gives one", async () => {
+  window.history.replaceState(null,"","/#/chat");
+  const requests=[];
+  const context={constraints:{semantic_query:"lowest calorie food",target_brand:"7 eleven",sort_by:"calories",sort_direction:"asc",max_distance_km:3},near:false};
+  fetch.mockImplementation(async (url,options) => {
+    if (url.includes("map-config")) return response({provider:"osm"});
+    requests.push(JSON.parse(options.body));
+    return response({answer:`Synthetic reply ${requests.length}`,results:[],catalog_matches:[],relaxation:{applied:false},
+      inspector:{constraints:context.constraints},context});
+  });
+  render(<App />);
+  const box=await screen.findByRole("textbox",{name:"Describe what you want to eat"});
+  await userEvent.type(box,"lowest calorie food in 711");
+  await userEvent.click(screen.getByRole("button",{name:"Send",exact:true}));
+  await screen.findByText("Synthetic reply 1");
+  await userEvent.type(box,"how about in bonchon?");
+  await userEvent.click(screen.getByRole("button",{name:"Send",exact:true}));
+  await screen.findByText("Synthetic reply 2");
+  expect(requests[1].previous_context).toEqual(context);
+  expect(requests[1]).not.toHaveProperty("previous_message");
+});
+
 it("shows menu facts without requiring or inventing branch location fields", async () => {
   const { poi_name, distance_km, latitude, longitude, ...catalogItem } = sample;
   void poi_name; void distance_km; void latitude; void longitude;
@@ -134,7 +157,7 @@ describe("meal search and cards", () => {
   });
   it("keeps unknown values unavailable and unchecked data visibly unverified", () => {
     render(<NutritionPanel item={sample} index={1} onLocate={vi.fn()} />);
-    expect(screen.getByText("Price unavailable")).toBeTruthy();
+    expect(screen.queryByText("Price unavailable")).toBeNull(); // a missing price is left out, not shown as a blank
     expect(screen.getByText(/Unverified; may contain OCR errors/)).toBeTruthy();
     expect(screen.getByText("serving size unavailable")).toBeTruthy();
     expect(screen.getByText("20.25 g")).toBeTruthy();
@@ -527,7 +550,7 @@ describe("home, goals and saved restaurants", () => {
     await userEvent.click(screen.getByRole("button", { name: "Find a meal" }));
     await userEvent.click(await screen.findByText("UI test fixture", { selector: "summary strong" }));
     await screen.findByText("Synthetic test bowl");
-    await userEvent.click(screen.getByText("Add to meal plan"));
+    await userEvent.click(screen.getByRole("button", { name: "Add Synthetic test bowl to meal plan" }));
     await userEvent.click(screen.getByRole("button", { name: "Save meal" }));
     await userEvent.click(screen.getByRole("link", { name: "Meal plan", exact: true }));
     expect(screen.getByRole("heading", { name: "Synthetic test bowl" })).toBeTruthy();
@@ -619,7 +642,8 @@ it("submits a genuine rating action and does not create a badge from one vote", 
   await waitFor(()=>expect(screen.getByRole("button",{name:"Find a meal"}).disabled).toBe(false));
   await userEvent.click(screen.getByRole("button",{name:"Find a meal"}));
   await userEvent.click(await screen.findByText("UI test fixture",{selector:"summary strong"}));
-  await userEvent.click(screen.getByText("Rate as a healthy choice"));
+  expect(screen.queryByText(/No community ratings/)).toBeNull(); // no empty rating line before anyone rates
+  await userEvent.click(screen.getByRole("button",{name:"Rate Synthetic test bowl"}));
   await userEvent.click(screen.getByRole("button",{name:"5 stars"}));
   await screen.findByText("5.0/5 · 1 community rating");
   const request = fetch.mock.calls.find(([url])=>url.includes("meal-ratings"));
@@ -649,4 +673,57 @@ describe("catalog-wide chat answers", () => {
     await userEvent.click(screen.getByText("KFC", { selector: "summary strong" }));
     expect(screen.getByText("Zinger")).toBeTruthy();
   });
+});
+
+it("shows a menu item's own note under its serving and leaves it out when there is none", () => {
+  render(<MenuRecords items={[{ ...sample, item_id: "n1", food_item: "Fried Chicken Meal", serving_size: "1 serving", menu_note: "With Rice and Drink" },
+    { ...sample, item_id: "n2", food_item: "Plain item", serving_size: "1 serving", menu_note: null }]} />);
+  const [withNote, withoutNote] = screen.getAllByRole("listitem");
+  expect(within(withNote).getByText("With Rice and Drink").className).toBe("menu-note");
+  expect(withoutNote.querySelector(".menu-note")).toBeNull();
+});
+
+describe("searching inside a restaurant menu", () => {
+  const menu = [
+    ["2-pc. Chickenjoy", "1 serving", "With Rice and Drink"], ["McChicken", "1 serving", null],
+    ["Apple Pie", "1 piece", null], ["Spaghetti", "1 serving", "Ala carte serving"],
+    ["Dumplings", "2 pieces", null], ["12pc Nuggets", "1 serving", null], ["Iced Tea", "Medium", null],
+  ].map(([food_item, serving_size, menu_note], i) => ({ ...sample, item_id: `m${i}`, food_item, serving_size, menu_note }));
+  const find = query => menu.filter(menuMatcher(query)).map(item => item.food_item);
+  it("matches parts of names, notes and piece counts the same way as Search", () => {
+    expect(find("chicken")).toEqual(["2-pc. Chickenjoy", "McChicken"]);
+    expect(find("rice")).toEqual(["2-pc. Chickenjoy"]);
+    for (const query of ["2pc", "2-pc", "2 pcs", "2 pieces"]) expect(find(query)).toEqual(["2-pc. Chickenjoy", "Dumplings"]);
+    expect(find("pie")).toEqual(["Apple Pie"]);
+    expect(find("tea")).toEqual(["Iced Tea"]);
+    expect(find("chicken 2pc")).toEqual(["2-pc. Chickenjoy"]);
+    expect(find("  ")).toHaveLength(menu.length);
+  });
+  it("filters a loaded menu as you type and says when nothing matches", async () => {
+    fetch.mockImplementation(async () => response({ brand_slug: "fixture", items: menu }));
+    render(<BrandMenu slug="fixture" includePending />);
+    const box = await screen.findByRole("searchbox", { name: "Search this menu" });
+    expect(box.getAttribute("placeholder")).toBe("Search 7 items");
+    await userEvent.type(box, "chicken");
+    expect(screen.getByRole("status").textContent).toBe("2 of 7 items");
+    expect(screen.getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual(["2-pc. Chickenjoy", "McChicken"]);
+    await userEvent.clear(box);
+    await userEvent.type(box, "lasagna");
+    expect(screen.getByText("No items match “lasagna”. Try a shorter word.")).toBeTruthy();
+  });
+});
+
+it("gives the home-screen web app real, opaque icons", () => {
+  const html = readFileSync("index.html", "utf8");
+  const touch = html.match(/<link rel="apple-touch-icon"[^>]*href="([^"]+)"/)?.[1];
+  expect(touch).toBe("/apple-touch-icon.png");
+  const png = readFileSync(`public${touch}`);
+  expect(png.subarray(1, 4).toString()).toBe("PNG");
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+  expect(png[25]).toBe(2); // colour type 2 = RGB with no alpha channel, so iOS shows it as is
+  expect(html).toContain('name="apple-mobile-web-app-title" content="CalCipher"');
+  const manifest = JSON.parse(readFileSync("public/site.webmanifest", "utf8"));
+  for (const icon of manifest.icons) expect(readFileSync(`public${icon.src}`).length).toBeGreaterThan(0);
+  expect(manifest.icons.some(icon => icon.purpose === "maskable")).toBe(true);
+  expect(readFileSync("public/favicon.ico").length).toBeGreaterThan(0);
 });

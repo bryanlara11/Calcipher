@@ -290,6 +290,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             filters=body.filters,
             request_id=request.state.request_id,
             previous_message=body.previous_message,
+            previous_context=body.previous_context,
         )
 
         await attach_ratings(session, result.results + result.catalog_matches + result.catalog_answers)

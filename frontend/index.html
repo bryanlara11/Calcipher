@@ -4,15 +4,43 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Find calorie-counted meals at restaurants near you in Metro Manila." />
-    <link rel="icon" type="image/png" href="/brand/icon-avocado.png" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/brand/app-icon.svg" />
+    <!-- Home-screen icon: an opaque 180x180 square (iOS also asks for this path on its own). -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/brand/calcipher-avocado-logo.webp" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="CalCipher" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="theme-color" content="#FAF8F4" />
     <script src="/theme-init.js"></script>
     <title>CalCipher · Calorie-counted meals near you</title>
+    <!-- Boot screen: painted from this file alone, before the bundle loads and while the API wakes up. -->
+    <style>
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: #fff; color: #5E554A;
+        font: 400 .875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-align: center; }
+      :root[data-theme="dark"] .boot { background: #262421; color: #AAA398; }
+      .boot img { display: block; width: 200px; height: 200px; object-fit: contain; border-radius: 8px;
+        box-shadow: 0 0 0 12px #fff, 0 8px 24px rgb(31 27 22 / .06); animation: boot-in 450ms ease-out both, boot-breathe 2.4s ease-in-out 1s infinite; }
+      :root[data-theme="dark"] .boot img { box-shadow: 0 0 0 12px #1C1A18; }
+      .boot p { margin: 24px 0 0; min-height: 1.5em; opacity: 0; transition: opacity 300ms; }
+      .boot[data-waking] p { opacity: 1; }
+      @keyframes boot-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @keyframes boot-breathe { 50% { transform: scale(.97); } }
+      @media (prefers-reduced-motion: reduce) { .boot img { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite">
+        <div>
+          <img src="/brand/calcipher-avocado-logo.webp" width="768" height="576" alt="CalCipher" />
+          <p id="boot-message"></p>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

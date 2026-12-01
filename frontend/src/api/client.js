@@ -30,16 +30,44 @@ async function request(path, options = {}) {
   return body;
 }
 
+// Resolves once the API answers its health check. A free Render service sleeps when idle and takes
+// up to a minute to boot; meanwhile requests hang, fail, or get Render's own HTML holding page, so
+// only a JSON health body counts. onSlow fires once the wait is long enough to be a cold start.
+// Gives up after maxWaitMs so a real outage still reaches the app's own error states.
+export async function waitForApi({ onSlow, slowAfterMs = 1500, attemptTimeoutMs = 8000, maxWaitMs = 120000 } = {}) {
+  const started = Date.now();
+  const slowTimer = setTimeout(() => onSlow?.(), slowAfterMs);
+  try {
+    while (Date.now() - started < maxWaitMs) {
+      const attempt = Date.now();
+      try {
+        const res = await fetch(`${BASE}/api/v1/health`, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(attemptTimeoutMs),
+        });
+        const body = res.ok ? await res.json().catch(() => null) : null;
+        if (body && typeof body.status === "string") return true;
+      } catch {
+        /* asleep, booting, or the holding page: try again */
+      }
+      await new Promise((resolve) => setTimeout(resolve, Math.max(0, 2000 - (Date.now() - attempt))));
+    }
+    return false;
+  } finally {
+    clearTimeout(slowTimer);
+  }
+}
+
 export function searchCatalog({ message, filters, signal }) {
   return request("/api/v1/catalog-search", {
     method: "POST", body: JSON.stringify({ message, filters }), signal,
   });
 }
 
-export function chat({ message, lat, lng, radiusKm, signal, provider, filters, previousMessage }) {
+export function chat({ message, lat, lng, radiusKm, signal, provider, filters, previousMessage, previousContext }) {
   return request("/api/v1/chat", {
     method: "POST",
-    body: JSON.stringify({ message, lat, lng, radius_km: radiusKm, ...(filters ? { filters } : {}), ...(previousMessage ? { previous_message: previousMessage } : {}) }),
+    body: JSON.stringify({ message, lat, lng, radius_km: radiusKm, ...(filters ? { filters } : {}), ...(previousContext ? { previous_context: previousContext } : previousMessage ? { previous_message: previousMessage } : {}) }),
     signal,
     headers: { "Content-Type": "application/json", "X-CalCipher-Map-Provider": provider ?? "osm" },
   });

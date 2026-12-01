@@ -122,7 +122,7 @@ export default function RagInspector({ open, onToggle, onClose, chat, map }) {
                 <Row k="Pending catalog matches">{insp.catalog_candidate_count ?? 0}</Row>
                 <Row k="Attempts (incl. relaxation)">{insp.retrieval_attempts}</Row>
                 <Row k="Embedder">{insp.embedder}</Row>
-                <Row k="Recommendation rendering">{insp.generator_used === "llm" ? "Stored facts + Gemini selection" : "Stored facts template"}</Row>
+                <Row k="Recommendation rendering">{insp.generator_used === "llm" ? "Gemini answer, numbers checked against stored facts" : "Stored facts template"}</Row>
                 <Row k="Injection flags">{insp.injection_flags.length ? insp.injection_flags.join(", ") : "none"}</Row>
               </dl>
               {chat.results.length > 0 && (

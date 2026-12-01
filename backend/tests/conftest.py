@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 os.environ["EMBEDDER_BACKEND"] = "hash"
 os.environ["OVERPASS_ENABLED"] = "false"
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["GEMINI_KEY"] = ""  # alias read from backend/.env; tests never call Gemini
 os.environ["AUTO_CREATE_SCHEMA"] = "false"
 
 if sys.platform == "win32":  # psycopg async needs a selector loop on Windows
